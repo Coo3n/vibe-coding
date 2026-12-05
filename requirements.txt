@@ -1,0 +1,5 @@
+requests>=2.31,<3
+python-dotenv>=1,<2
+rich>=13,<15
+jsonschema>=4,<5
+mcp>=1.25,<2
