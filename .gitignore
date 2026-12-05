@@ -1,0 +1,7 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+Lab25/data/session.json
+Lab25/data/session.json.lock
