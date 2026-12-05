@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "history": [
+    {
+      "role": "user",
+      "content": "Какой канал выпуска нужно установить в рабочей среде «Маяка»?"
+    },
+    {
+      "role": "assistant",
+      "content": "В рабочей среде установите канал выпуска `stable-4.7.2` в переменной `MAYAK_RELEASE_TRACK`.",
+      "sources": [
+        {
+          "chunk_id": "structural:04-environments.md:001",
+          "source": "04-environments.md",
+          "section": "Рабочая среда",
+          "quote": "В рабочей среде переменная `MAYAK_RELEASE_TRACK` должна иметь значение `stable-4.7.2`.",
+          "start": 36,
+          "end": 122
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "А в учебной как?"
+    },
+    {
+      "role": "assistant",
+      "content": "В учебной среде установите канал выпуска `preview-4.8.0` в переменной `MAYAK_RELEASE_TRACK`.",
+      "sources": [
+        {
+          "chunk_id": "structural:04-environments.md:003",
+          "source": "04-environments.md",
+          "section": "Учебная среда",
+          "quote": "`MAYAK_RELEASE_TRACK=preview-4.8.0`",
+          "start": 1180,
+          "end": 1215
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Какое значение MAYAK_CONFIRM_MODE требуется в рабочей среде?"
+    },
+    {
+      "role": "assistant",
+      "content": "В рабочей среде требуется значение MAYAK_CONFIRM_MODE=explicit.",
+      "sources": [
+        {
+          "chunk_id": "structural:04-environments.md:001",
+          "source": "04-environments.md",
+          "section": "Рабочая среда",
+          "quote": "В рабочей среде задайте `MAYAK_CONFIRM_MODE=explicit`",
+          "start": 310,
+          "end": 363
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "А для тренировки так же?"
+    },
+    {
+      "role": "assistant",
+      "content": "В учебной среде требуется MAYAK_CONFIRM_MODE=sample.",
+      "sources": [
+        {
+          "chunk_id": "structural:04-environments.md:003",
+          "source": "04-environments.md",
+          "section": "Учебная среда",
+          "quote": "`MAYAK_CONFIRM_MODE=sample`",
+          "start": 1218,
+          "end": 1245
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Какое поле проверить, если уведомление не доставляется с кодом NTN-204?"
+    },
+    {
+      "role": "assistant",
+      "content": "Проверьте поле `delivery_envelope.recipient` в карточке попытки.",
+      "sources": [
+        {
+          "chunk_id": "structural:05-notifications.md:001",
+          "source": "05-notifications.md",
+          "section": "Сбой доставки",
+          "quote": "При диагностике проверьте поле `delivery_envelope.recipient` в карточке попытки.",
+          "start": 110,
+          "end": 190
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Как называется файл экспорта посещений после закрытия ежедневной смены?"
+    },
+    {
+      "role": "assistant",
+      "content": "Файл называется `venues-attendance-v3.csv`.",
+      "sources": [
+        {
+          "chunk_id": "structural:07-reports.md:001",
+          "source": "07-reports.md",
+          "section": "Экспорт посещений",
+          "quote": "После закрытия ежедневной смены экспорт посещений сохраняется в файле `venues-attendance-v3.csv`.",
+          "start": 43,
+          "end": 140
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "А из учебной можно переносить?"
+    },
+    {
+      "role": "assistant",
+      "content": "Учебный экспорт нельзя переносить в рабочую папку дневных сверок.",
+      "sources": [
+        {
+          "chunk_id": "structural:04-environments.md:004",
+          "source": "04-environments.md",
+          "section": "Порядок обновления",
+          "quote": "Не переносите учебный экспорт в рабочую папку дневных сверок.",
+          "start": 2543,
+          "end": 2604
+        }
+      ]
+    }
+  ],
+  "opening": "Составить памятку передачи смены при переводе «Маяка» с учебного профиля на рабочий.\nРаздельно описать рабочую и учебную среды.\nУчебные проверки не должны смешиваться с результатами реальной смены.",
+  "task": {
+    "goal": "Составить памятку передачи смены при переводе «Маяка» с учебного профиля на рабочий.",
+    "constraints": [
+      "Раздельно описать рабочую и учебную среды.",
+      "Учебные проверки не должны смешиваться с результатами реальной смены."
+    ],
+    "clarified": [
+      "В рабочей среде установите канал выпуска `stable-4.7.2` в переменной `MAYAK_RELEASE_TRACK`.",
+      "В учебной среде установите канал выпуска `preview-4.8.0` в переменной `MAYAK_RELEASE_TRACK`.",
+      "В рабочей среде требуется значение MAYAK_CONFIRM_MODE=explicit.",
+      "В учебной среде требуется MAYAK_CONFIRM_MODE=sample.",
+      "Проверьте поле `delivery_envelope.recipient` в карточке попытки.",
+      "Файл называется `venues-attendance-v3.csv`.",
+      "Учебный экспорт нельзя переносить в рабочую папку дневных сверок."
+    ]
+  }
+}
