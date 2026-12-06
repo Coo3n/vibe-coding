@@ -1,8 +1,11 @@
 .env
 .venv/
+.venv
 __pycache__/
 *.py[cod]
 node_modules/
+node_modules
+local_data/
 .idea/
 .DS_Store
 mcp_workspace/*
