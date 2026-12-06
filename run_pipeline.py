@@ -1,4 +1,4 @@
-"""Deterministic controller; every business operation crosses MCP tools/call."""
+"""CRM pipeline: deterministic demo or model-selected tools with Python guards."""
 from __future__ import annotations
 
 import argparse
@@ -81,7 +81,8 @@ async def run(args):
         await session.initialize()
         catalogue = await session.list_tools()
         console.print("Day19 | OWN MCP + local HTTP mock CRM", style="bold cyan")
-        console.print("Controller: deterministic, no LLM / no credentials")
+        console.print("Controller: coder tool_calls + Python guards" if args.agent else
+                      "Controller: deterministic, no LLM / no credentials")
         console.print("Tools: " + ", ".join(t.name for t in catalogue.tools))
         results = []
         scenarios = [("SUCCESS", "open", False), ("EMPTY", "no-such-ticket", False),
@@ -90,7 +91,12 @@ async def run(args):
         for label, query, fail in scenarios:
             console.print(f"\n{label}", style="bold")
             existing = set((ROOT / "mcp_workspace/day19").glob("*.md"))
-            result = await pipeline(session, query, fail)
+            if args.agent:
+                from app.agent_pipeline import agent_pipeline
+                result = await agent_pipeline(session, catalogue, query, fail,
+                    root=ROOT, console=console, call=call)
+            else:
+                result = await pipeline(session, query, fail)
             results.append(result)
             created = set((ROOT / "mcp_workspace/day19").glob("*.md")) - existing
             expected = 1 if result["stage"] == "complete" else 0
@@ -114,12 +120,13 @@ async def run(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--demo", action="store_true", help="Run all three live scenarios")
+    parser.add_argument("--agent", action="store_true", help="Let coder select MCP tool_calls")
     parser.add_argument("--query", default="open")
     parser.add_argument("--pause", type=float, default=0, help="Demo presentation pause")
     parser.add_argument("--json", help="Optional verification results path")
     args = parser.parse_args()
     try:
-        return asyncio.run(asyncio.wait_for(run(args), timeout=60))
+        return asyncio.run(asyncio.wait_for(run(args), timeout=420 if args.agent else 60))
     except (Exception, KeyboardInterrupt) as error:
         console.print(f"Pipeline failed: {error}", style="red")
         return 1
