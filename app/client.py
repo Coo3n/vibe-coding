@@ -2,6 +2,7 @@
 
 import json
 import os
+from copy import deepcopy
 
 from dotenv import dotenv_values
 from jsonschema import Draft202012Validator, ValidationError
@@ -15,7 +16,7 @@ class ClientError(RuntimeError):
 
 
 class ChatClient:
-    def __init__(self, env_path):
+    def __init__(self, env_path, *, on_request=None):
         settings = {**dotenv_values(env_path), **os.environ}
         self.model_name = (settings.get("LLM_MODEL") or "").strip()
         self.api_key = (settings.get("LLM_API_KEY") or "").strip()
@@ -28,6 +29,7 @@ class ChatClient:
             url += "/chat/completions" if url.endswith("/v1") else "/v1/chat/completions"
         self.url = url
         self.usage = UsageLedger(self.model_name)
+        self.on_request = on_request
 
     def complete(self, messages, *, schema_name, schema, tools=None, phase=None):
         request_phase = phase or (
@@ -47,6 +49,9 @@ class ChatClient:
             payload["tool_choice"] = "auto"
             # У текущего coder строгий формат мешает автоматическому выбору tool_calls.
             del payload["response_format"]
+        if self.on_request is not None:
+            # Только тело: заголовок Authorization не передаётся наблюдателю.
+            self.on_request(deepcopy(payload))
         try:
             response = requests.post(
                 self.url,

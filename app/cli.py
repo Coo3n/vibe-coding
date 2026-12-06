@@ -1,6 +1,8 @@
 """Интерактивная Rich-консоль задания 16."""
 
+import argparse
 import asyncio
+import json
 from pathlib import Path
 
 from mcp import ClientSession
@@ -92,14 +94,31 @@ async def run_chat(console, client):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--show-request", action="store_true",
+        help="печатать JSON-тело каждого запроса к модели (может содержать личные данные)",
+    )
+    args = parser.parse_args()
     console = Console()
     console.width = min(console.width, 110)
+
+    def show_request(payload):
+        panel(console, "ЗАПРОС К МОДЕЛИ · BODY",
+              json.dumps(payload, ensure_ascii=False, indent=2), "#e7ba76")
+
     try:
-        client = ChatClient(ENV_PATH)
+        client = ChatClient(ENV_PATH, on_request=show_request if args.show_request else None)
     except ClientError as error:
         panel(console, "ОШИБКА", str(error), ERROR_COLOR)
         return 1
 
+    if args.show_request:
+        console.print(Text(
+            "Внимание: BODY содержит переписку и данные инструментов. "
+            "Удалите секреты перед публикацией записи; HTTP-заголовки не выводятся.",
+            style="yellow",
+        ))
     try:
         return asyncio.run(run_chat(console, client))
     except KeyboardInterrupt:
