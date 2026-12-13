@@ -1,0 +1,816 @@
+{
+  "simulated": true,
+  "environment": {
+    "mode": "ИМИТАЦИЯ / SIMULATION",
+    "hardware": "No GPU used; hardware benchmark not performed",
+    "note": "All metric values, model metadata and outputs are synthetic fixtures."
+  },
+  "models": [
+    {
+      "name": "fixture-qwen2.5:1.5b",
+      "size": 1073741824,
+      "show": {
+        "details": {
+          "quantization_level": "Q4_K_M (fixture)",
+          "parameter_size": "1.5b (fixture)"
+        }
+      }
+    },
+    {
+      "name": "fixture-qwen2.5:3b",
+      "size": 2147483648,
+      "show": {
+        "details": {
+          "quantization_level": "Q4_K_M (fixture)",
+          "parameter_size": "3b (fixture)"
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "simulated": true,
+      "id": "explain-cold",
+      "model": "fixture-qwen2.5:1.5b",
+      "status": "ok",
+      "prompt": "Explain why the sky is blue in plain English. Give an accurate concise answer.",
+      "num_ctx": 2048,
+      "num_predict": 128,
+      "response": "[SIMULATED ANSWER] Air molecules scatter short blue wavelengths more than red.",
+      "metrics": {
+        "tokens_per_second": 100.0,
+        "eval_count": 128,
+        "prompt_eval_count": 64,
+        "eval_duration": 1280000000,
+        "prompt_eval_duration": null,
+        "load_duration": 1000000000,
+        "total_duration": null,
+        "done_reason": "length"
+      },
+      "raw_final": {
+        "eval_count": 128,
+        "eval_duration": 1280000000,
+        "prompt_eval_count": 64,
+        "load_duration": 1000000000,
+        "done_reason": "length"
+      },
+      "wall_seconds": 2.2800000000000002,
+      "first_token_seconds": 1.1,
+      "runner_rss_peak_bytes": 1342177280.0,
+      "cold_requested": true
+    },
+    {
+      "simulated": true,
+      "id": "explain-warm",
+      "model": "fixture-qwen2.5:1.5b",
+      "status": "ok",
+      "prompt": "Explain why the sky is blue in plain English. Give an accurate concise answer.",
+      "num_ctx": 2048,
+      "num_predict": 128,
+      "response": "[SIMULATED ANSWER] Air molecules scatter short blue wavelengths more than red.",
+      "metrics": {
+        "tokens_per_second": 100.0,
+        "eval_count": 128,
+        "prompt_eval_count": 64,
+        "eval_duration": 1280000000,
+        "prompt_eval_duration": null,
+        "load_duration": 20000000,
+        "total_duration": null,
+        "done_reason": "length"
+      },
+      "raw_final": {
+        "eval_count": 128,
+        "eval_duration": 1280000000,
+        "prompt_eval_count": 64,
+        "load_duration": 20000000,
+        "done_reason": "length"
+      },
+      "wall_seconds": 1.3,
+      "first_token_seconds": 0.12000000000000001,
+      "runner_rss_peak_bytes": 1342177280.0,
+      "cold_requested": false
+    },
+    {
+      "simulated": true,
+      "id": "code-cold",
+      "model": "fixture-qwen2.5:1.5b",
+      "status": "ok",
+      "prompt": "Write a Python function unique_stable(items) that removes duplicates while preserving order. Include a short example.",
+      "num_ctx": 2048,
+      "num_predict": 128,
+      "response": "[SIMULATED ANSWER]\ndef unique_stable(items):\n    return list(dict.fromkeys(items))",
+      "metrics": {
+        "tokens_per_second": 100.0,
+        "eval_count": 128,
+        "prompt_eval_count": 64,
+        "eval_duration": 1280000000,
+        "prompt_eval_duration": null,
+        "load_duration": 1000000000,
+        "total_duration": null,
+        "done_reason": "length"
+      },
+      "raw_final": {
+        "eval_count": 128,
+        "eval_duration": 1280000000,
+        "prompt_eval_count": 64,
+        "load_duration": 1000000000,
+        "done_reason": "length"
+      },
+      "wall_seconds": 2.2800000000000002,
+      "first_token_seconds": 1.1,
+      "runner_rss_peak_bytes": 1342177280.0,
+      "cold_requested": true
+    },
+    {
+      "simulated": true,
+      "id": "code-warm",
+      "model": "fixture-qwen2.5:1.5b",
+      "status": "ok",
+      "prompt": "Write a Python function unique_stable(items) that removes duplicates while preserving order. Include a short example.",
+      "num_ctx": 2048,
+      "num_predict": 128,
+      "response": "[SIMULATED ANSWER]\ndef unique_stable(items):\n    return list(dict.fromkeys(items))",
+      "metrics": {
+        "tokens_per_second": 100.0,
+        "eval_count": 128,
+        "prompt_eval_count": 64,
+        "eval_duration": 1280000000,
+        "prompt_eval_duration": null,
+        "load_duration": 20000000,
+        "total_duration": null,
+        "done_reason": "length"
+      },
+      "raw_final": {
+        "eval_count": 128,
+        "eval_duration": 1280000000,
+        "prompt_eval_count": 64,
+        "load_duration": 20000000,
+        "done_reason": "length"
+      },
+      "wall_seconds": 1.3,
+      "first_token_seconds": 0.12000000000000001,
+      "runner_rss_peak_bytes": 1342177280.0,
+      "cold_requested": false
+    },
+    {
+      "simulated": true,
+      "id": "reason-cold",
+      "model": "fixture-qwen2.5:1.5b",
+      "status": "ok",
+      "prompt": "A shop sells 3 notebooks for 120 rubles. Alice buys 9 notebooks and pays 500 rubles. Explain her change step by step.",
+      "num_ctx": 2048,
+      "num_predict": 128,
+      "response": "[SIMULATED ANSWER] 120 / 3 = 40; 9 * 40 = 360; 500 - 360 = 140 rubles.",
+      "metrics": {
+        "tokens_per_second": 100.0,
+        "eval_count": 128,
+        "prompt_eval_count": 64,
+        "eval_duration": 1280000000,
+        "prompt_eval_duration": null,
+        "load_duration": 1000000000,
+        "total_duration": null,
+        "done_reason": "length"
+      },
+      "raw_final": {
+        "eval_count": 128,
+        "eval_duration": 1280000000,
+        "prompt_eval_count": 64,
+        "load_duration": 1000000000,
+        "done_reason": "length"
+      },
+      "wall_seconds": 2.2800000000000002,
+      "first_token_seconds": 1.1,
+      "runner_rss_peak_bytes": 1342177280.0,
+      "cold_requested": true
+    },
+    {
+      "simulated": true,
+      "id": "reason-warm",
+      "model": "fixture-qwen2.5:1.5b",
+      "status": "ok",
+      "prompt": "A shop sells 3 notebooks for 120 rubles. Alice buys 9 notebooks and pays 500 rubles. Explain her change step by step.",
+      "num_ctx": 2048,
+      "num_predict": 128,
+      "response": "[SIMULATED ANSWER] 120 / 3 = 40; 9 * 40 = 360; 500 - 360 = 140 rubles.",
+      "metrics": {
+        "tokens_per_second": 100.0,
+        "eval_count": 128,
+        "prompt_eval_count": 64,
+        "eval_duration": 1280000000,
+        "prompt_eval_duration": null,
+        "load_duration": 20000000,
+        "total_duration": null,
+        "done_reason": "length"
+      },
+      "raw_final": {
+        "eval_count": 128,
+        "eval_duration": 1280000000,
+        "prompt_eval_count": 64,
+        "load_duration": 20000000,
+        "done_reason": "length"
+      },
+      "wall_seconds": 1.3,
+      "first_token_seconds": 0.12000000000000001,
+      "runner_rss_peak_bytes": 1342177280.0,
+      "cold_requested": false
+    },
+    {
+      "simulated": true,
+      "id": "output-short",
+      "model": "fixture-qwen2.5:1.5b",
+      "status": "ok",
+      "prompt": "Count upwards.",
+      "num_ctx": 2048,
+      "num_predict": 32,
+      "response": "[SIMULATED] 1 2 3 ...",
+      "metrics": {
+        "tokens_per_second": 100.0,
+        "eval_count": 32,
+        "prompt_eval_count": 64,
+        "eval_duration": 320000000,
+        "prompt_eval_duration": null,
+        "load_duration": 20000000,
+        "total_duration": null,
+        "done_reason": "length"
+      },
+      "raw_final": {
+        "eval_count": 32,
+        "eval_duration": 320000000,
+        "prompt_eval_count": 64,
+        "load_duration": 20000000,
+        "done_reason": "length"
+      },
+      "wall_seconds": 0.34,
+      "first_token_seconds": 0.12000000000000001,
+      "runner_rss_peak_bytes": 1342177280.0,
+      "cold_requested": false
+    },
+    {
+      "simulated": true,
+      "id": "output-long",
+      "model": "fixture-qwen2.5:1.5b",
+      "status": "ok",
+      "prompt": "Count upwards.",
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "response": "[SIMULATED] 1 2 3 ...",
+      "metrics": {
+        "tokens_per_second": 100.0,
+        "eval_count": 256,
+        "prompt_eval_count": 64,
+        "eval_duration": 2560000000,
+        "prompt_eval_duration": null,
+        "load_duration": 20000000,
+        "total_duration": null,
+        "done_reason": "length"
+      },
+      "raw_final": {
+        "eval_count": 256,
+        "eval_duration": 2560000000,
+        "prompt_eval_count": 64,
+        "load_duration": 20000000,
+        "done_reason": "length"
+      },
+      "wall_seconds": 2.58,
+      "first_token_seconds": 0.12000000000000001,
+      "runner_rss_peak_bytes": 1342177280.0,
+      "cold_requested": false
+    },
+    {
+      "simulated": true,
+      "id": "context-1024-words-128",
+      "model": "fixture-qwen2.5:1.5b",
+      "status": "ok",
+      "prompt": "[SIMULATED] prefix + 128 filler words + tail",
+      "num_ctx": 1024,
+      "num_predict": 32,
+      "response": "PREFIX_59327 TAIL_82614",
+      "metrics": {
+        "tokens_per_second": 100.0,
+        "eval_count": 32,
+        "prompt_eval_count": 160,
+        "eval_duration": 320000000,
+        "prompt_eval_duration": null,
+        "load_duration": 20000000,
+        "total_duration": null,
+        "done_reason": "length"
+      },
+      "raw_final": {
+        "eval_count": 32,
+        "eval_duration": 320000000,
+        "prompt_eval_count": 64,
+        "load_duration": 20000000,
+        "done_reason": "length"
+      },
+      "wall_seconds": 0.34,
+      "first_token_seconds": 0.12000000000000001,
+      "runner_rss_peak_bytes": 1342177280.0,
+      "cold_requested": false,
+      "context_probe": {
+        "requested_words": 128,
+        "num_ctx": 1024,
+        "outcome": "marker_recalled"
+      }
+    },
+    {
+      "simulated": true,
+      "id": "context-1024-words-4096",
+      "model": "fixture-qwen2.5:1.5b",
+      "status": "ok",
+      "prompt": "[SIMULATED] prefix + 4096 filler words + tail",
+      "num_ctx": 1024,
+      "num_predict": 32,
+      "response": "TAIL_82614",
+      "metrics": {
+        "tokens_per_second": 100.0,
+        "eval_count": 32,
+        "prompt_eval_count": 992,
+        "eval_duration": 320000000,
+        "prompt_eval_duration": null,
+        "load_duration": 20000000,
+        "total_duration": null,
+        "done_reason": "length"
+      },
+      "raw_final": {
+        "eval_count": 32,
+        "eval_duration": 320000000,
+        "prompt_eval_count": 64,
+        "load_duration": 20000000,
+        "done_reason": "length"
+      },
+      "wall_seconds": 0.34,
+      "first_token_seconds": 0.12000000000000001,
+      "runner_rss_peak_bytes": 1342177280.0,
+      "cold_requested": false,
+      "context_probe": {
+        "requested_words": 4096,
+        "num_ctx": 1024,
+        "outcome": "input_truncation_or_retrieval_failure"
+      }
+    },
+    {
+      "simulated": true,
+      "id": "context-8192-words-4096",
+      "model": "fixture-qwen2.5:1.5b",
+      "status": "ok",
+      "prompt": "[SIMULATED] prefix + 4096 filler words + tail",
+      "num_ctx": 8192,
+      "num_predict": 32,
+      "response": "PREFIX_59327 TAIL_82614",
+      "metrics": {
+        "tokens_per_second": 100.0,
+        "eval_count": 32,
+        "prompt_eval_count": 4128,
+        "eval_duration": 320000000,
+        "prompt_eval_duration": null,
+        "load_duration": 20000000,
+        "total_duration": null,
+        "done_reason": "length"
+      },
+      "raw_final": {
+        "eval_count": 32,
+        "eval_duration": 320000000,
+        "prompt_eval_count": 64,
+        "load_duration": 20000000,
+        "done_reason": "length"
+      },
+      "wall_seconds": 0.34,
+      "first_token_seconds": 0.12000000000000001,
+      "runner_rss_peak_bytes": 1342177280.0,
+      "cold_requested": false,
+      "context_probe": {
+        "requested_words": 4096,
+        "num_ctx": 8192,
+        "outcome": "marker_recalled"
+      }
+    },
+    {
+      "simulated": true,
+      "id": "context-32768-words-12000",
+      "model": "fixture-qwen2.5:1.5b",
+      "status": "ok",
+      "prompt": "[SIMULATED] prefix + 12000 filler words + tail",
+      "num_ctx": 32768,
+      "num_predict": 32,
+      "response": "PREFIX_59327 TAIL_82614",
+      "metrics": {
+        "tokens_per_second": 100.0,
+        "eval_count": 32,
+        "prompt_eval_count": 12032,
+        "eval_duration": 320000000,
+        "prompt_eval_duration": null,
+        "load_duration": 20000000,
+        "total_duration": null,
+        "done_reason": "length"
+      },
+      "raw_final": {
+        "eval_count": 32,
+        "eval_duration": 320000000,
+        "prompt_eval_count": 64,
+        "load_duration": 20000000,
+        "done_reason": "length"
+      },
+      "wall_seconds": 0.34,
+      "first_token_seconds": 0.12000000000000001,
+      "runner_rss_peak_bytes": 1342177280.0,
+      "cold_requested": false,
+      "context_probe": {
+        "requested_words": 12000,
+        "num_ctx": 32768,
+        "outcome": "marker_recalled"
+      }
+    },
+    {
+      "simulated": true,
+      "id": "explain-cold",
+      "model": "fixture-qwen2.5:3b",
+      "status": "ok",
+      "prompt": "Explain why the sky is blue in plain English. Give an accurate concise answer.",
+      "num_ctx": 2048,
+      "num_predict": 128,
+      "response": "[SIMULATED ANSWER] Air molecules scatter short blue wavelengths more than red.",
+      "metrics": {
+        "tokens_per_second": 60.000000009375,
+        "eval_count": 128,
+        "prompt_eval_count": 64,
+        "eval_duration": 2133333333,
+        "prompt_eval_duration": null,
+        "load_duration": 1000000000,
+        "total_duration": null,
+        "done_reason": "length"
+      },
+      "raw_final": {
+        "eval_count": 128,
+        "eval_duration": 2133333333,
+        "prompt_eval_count": 64,
+        "load_duration": 1000000000,
+        "done_reason": "length"
+      },
+      "wall_seconds": 3.1333333333333333,
+      "first_token_seconds": 1.1,
+      "runner_rss_peak_bytes": 2684354560.0,
+      "cold_requested": true
+    },
+    {
+      "simulated": true,
+      "id": "explain-warm",
+      "model": "fixture-qwen2.5:3b",
+      "status": "ok",
+      "prompt": "Explain why the sky is blue in plain English. Give an accurate concise answer.",
+      "num_ctx": 2048,
+      "num_predict": 128,
+      "response": "[SIMULATED ANSWER] Air molecules scatter short blue wavelengths more than red.",
+      "metrics": {
+        "tokens_per_second": 60.000000009375,
+        "eval_count": 128,
+        "prompt_eval_count": 64,
+        "eval_duration": 2133333333,
+        "prompt_eval_duration": null,
+        "load_duration": 20000000,
+        "total_duration": null,
+        "done_reason": "length"
+      },
+      "raw_final": {
+        "eval_count": 128,
+        "eval_duration": 2133333333,
+        "prompt_eval_count": 64,
+        "load_duration": 20000000,
+        "done_reason": "length"
+      },
+      "wall_seconds": 2.1533333333333333,
+      "first_token_seconds": 0.12000000000000001,
+      "runner_rss_peak_bytes": 2684354560.0,
+      "cold_requested": false
+    },
+    {
+      "simulated": true,
+      "id": "code-cold",
+      "model": "fixture-qwen2.5:3b",
+      "status": "ok",
+      "prompt": "Write a Python function unique_stable(items) that removes duplicates while preserving order. Include a short example.",
+      "num_ctx": 2048,
+      "num_predict": 128,
+      "response": "[SIMULATED ANSWER]\ndef unique_stable(items):\n    return list(dict.fromkeys(items))",
+      "metrics": {
+        "tokens_per_second": 60.000000009375,
+        "eval_count": 128,
+        "prompt_eval_count": 64,
+        "eval_duration": 2133333333,
+        "prompt_eval_duration": null,
+        "load_duration": 1000000000,
+        "total_duration": null,
+        "done_reason": "length"
+      },
+      "raw_final": {
+        "eval_count": 128,
+        "eval_duration": 2133333333,
+        "prompt_eval_count": 64,
+        "load_duration": 1000000000,
+        "done_reason": "length"
+      },
+      "wall_seconds": 3.1333333333333333,
+      "first_token_seconds": 1.1,
+      "runner_rss_peak_bytes": 2684354560.0,
+      "cold_requested": true
+    },
+    {
+      "simulated": true,
+      "id": "code-warm",
+      "model": "fixture-qwen2.5:3b",
+      "status": "ok",
+      "prompt": "Write a Python function unique_stable(items) that removes duplicates while preserving order. Include a short example.",
+      "num_ctx": 2048,
+      "num_predict": 128,
+      "response": "[SIMULATED ANSWER]\ndef unique_stable(items):\n    return list(dict.fromkeys(items))",
+      "metrics": {
+        "tokens_per_second": 60.000000009375,
+        "eval_count": 128,
+        "prompt_eval_count": 64,
+        "eval_duration": 2133333333,
+        "prompt_eval_duration": null,
+        "load_duration": 20000000,
+        "total_duration": null,
+        "done_reason": "length"
+      },
+      "raw_final": {
+        "eval_count": 128,
+        "eval_duration": 2133333333,
+        "prompt_eval_count": 64,
+        "load_duration": 20000000,
+        "done_reason": "length"
+      },
+      "wall_seconds": 2.1533333333333333,
+      "first_token_seconds": 0.12000000000000001,
+      "runner_rss_peak_bytes": 2684354560.0,
+      "cold_requested": false
+    },
+    {
+      "simulated": true,
+      "id": "reason-cold",
+      "model": "fixture-qwen2.5:3b",
+      "status": "ok",
+      "prompt": "A shop sells 3 notebooks for 120 rubles. Alice buys 9 notebooks and pays 500 rubles. Explain her change step by step.",
+      "num_ctx": 2048,
+      "num_predict": 128,
+      "response": "[SIMULATED ANSWER] 120 / 3 = 40; 9 * 40 = 360; 500 - 360 = 140 rubles.",
+      "metrics": {
+        "tokens_per_second": 60.000000009375,
+        "eval_count": 128,
+        "prompt_eval_count": 64,
+        "eval_duration": 2133333333,
+        "prompt_eval_duration": null,
+        "load_duration": 1000000000,
+        "total_duration": null,
+        "done_reason": "length"
+      },
+      "raw_final": {
+        "eval_count": 128,
+        "eval_duration": 2133333333,
+        "prompt_eval_count": 64,
+        "load_duration": 1000000000,
+        "done_reason": "length"
+      },
+      "wall_seconds": 3.1333333333333333,
+      "first_token_seconds": 1.1,
+      "runner_rss_peak_bytes": 2684354560.0,
+      "cold_requested": true
+    },
+    {
+      "simulated": true,
+      "id": "reason-warm",
+      "model": "fixture-qwen2.5:3b",
+      "status": "ok",
+      "prompt": "A shop sells 3 notebooks for 120 rubles. Alice buys 9 notebooks and pays 500 rubles. Explain her change step by step.",
+      "num_ctx": 2048,
+      "num_predict": 128,
+      "response": "[SIMULATED ANSWER] 120 / 3 = 40; 9 * 40 = 360; 500 - 360 = 140 rubles.",
+      "metrics": {
+        "tokens_per_second": 60.000000009375,
+        "eval_count": 128,
+        "prompt_eval_count": 64,
+        "eval_duration": 2133333333,
+        "prompt_eval_duration": null,
+        "load_duration": 20000000,
+        "total_duration": null,
+        "done_reason": "length"
+      },
+      "raw_final": {
+        "eval_count": 128,
+        "eval_duration": 2133333333,
+        "prompt_eval_count": 64,
+        "load_duration": 20000000,
+        "done_reason": "length"
+      },
+      "wall_seconds": 2.1533333333333333,
+      "first_token_seconds": 0.12000000000000001,
+      "runner_rss_peak_bytes": 2684354560.0,
+      "cold_requested": false
+    },
+    {
+      "simulated": true,
+      "id": "output-short",
+      "model": "fixture-qwen2.5:3b",
+      "status": "ok",
+      "prompt": "Count upwards.",
+      "num_ctx": 2048,
+      "num_predict": 32,
+      "response": "[SIMULATED] 1 2 3 ...",
+      "metrics": {
+        "tokens_per_second": 60.0000000375,
+        "eval_count": 32,
+        "prompt_eval_count": 64,
+        "eval_duration": 533333333,
+        "prompt_eval_duration": null,
+        "load_duration": 20000000,
+        "total_duration": null,
+        "done_reason": "length"
+      },
+      "raw_final": {
+        "eval_count": 32,
+        "eval_duration": 533333333,
+        "prompt_eval_count": 64,
+        "load_duration": 20000000,
+        "done_reason": "length"
+      },
+      "wall_seconds": 0.5533333333333333,
+      "first_token_seconds": 0.12000000000000001,
+      "runner_rss_peak_bytes": 2684354560.0,
+      "cold_requested": false
+    },
+    {
+      "simulated": true,
+      "id": "output-long",
+      "model": "fixture-qwen2.5:3b",
+      "status": "ok",
+      "prompt": "Count upwards.",
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "response": "[SIMULATED] 1 2 3 ...",
+      "metrics": {
+        "tokens_per_second": 60.000000009375,
+        "eval_count": 256,
+        "prompt_eval_count": 64,
+        "eval_duration": 4266666666,
+        "prompt_eval_duration": null,
+        "load_duration": 20000000,
+        "total_duration": null,
+        "done_reason": "length"
+      },
+      "raw_final": {
+        "eval_count": 256,
+        "eval_duration": 4266666666,
+        "prompt_eval_count": 64,
+        "load_duration": 20000000,
+        "done_reason": "length"
+      },
+      "wall_seconds": 4.286666666666666,
+      "first_token_seconds": 0.12000000000000001,
+      "runner_rss_peak_bytes": 2684354560.0,
+      "cold_requested": false
+    },
+    {
+      "simulated": true,
+      "id": "context-1024-words-128",
+      "model": "fixture-qwen2.5:3b",
+      "status": "ok",
+      "prompt": "[SIMULATED] prefix + 128 filler words + tail",
+      "num_ctx": 1024,
+      "num_predict": 32,
+      "response": "PREFIX_59327 TAIL_82614",
+      "metrics": {
+        "tokens_per_second": 60.0000000375,
+        "eval_count": 32,
+        "prompt_eval_count": 160,
+        "eval_duration": 533333333,
+        "prompt_eval_duration": null,
+        "load_duration": 20000000,
+        "total_duration": null,
+        "done_reason": "length"
+      },
+      "raw_final": {
+        "eval_count": 32,
+        "eval_duration": 533333333,
+        "prompt_eval_count": 64,
+        "load_duration": 20000000,
+        "done_reason": "length"
+      },
+      "wall_seconds": 0.5533333333333333,
+      "first_token_seconds": 0.12000000000000001,
+      "runner_rss_peak_bytes": 2684354560.0,
+      "cold_requested": false,
+      "context_probe": {
+        "requested_words": 128,
+        "num_ctx": 1024,
+        "outcome": "marker_recalled"
+      }
+    },
+    {
+      "simulated": true,
+      "id": "context-1024-words-4096",
+      "model": "fixture-qwen2.5:3b",
+      "status": "ok",
+      "prompt": "[SIMULATED] prefix + 4096 filler words + tail",
+      "num_ctx": 1024,
+      "num_predict": 32,
+      "response": "TAIL_82614",
+      "metrics": {
+        "tokens_per_second": 60.0000000375,
+        "eval_count": 32,
+        "prompt_eval_count": 992,
+        "eval_duration": 533333333,
+        "prompt_eval_duration": null,
+        "load_duration": 20000000,
+        "total_duration": null,
+        "done_reason": "length"
+      },
+      "raw_final": {
+        "eval_count": 32,
+        "eval_duration": 533333333,
+        "prompt_eval_count": 64,
+        "load_duration": 20000000,
+        "done_reason": "length"
+      },
+      "wall_seconds": 0.5533333333333333,
+      "first_token_seconds": 0.12000000000000001,
+      "runner_rss_peak_bytes": 2684354560.0,
+      "cold_requested": false,
+      "context_probe": {
+        "requested_words": 4096,
+        "num_ctx": 1024,
+        "outcome": "input_truncation_or_retrieval_failure"
+      }
+    },
+    {
+      "simulated": true,
+      "id": "context-8192-words-4096",
+      "model": "fixture-qwen2.5:3b",
+      "status": "ok",
+      "prompt": "[SIMULATED] prefix + 4096 filler words + tail",
+      "num_ctx": 8192,
+      "num_predict": 32,
+      "response": "PREFIX_59327 TAIL_82614",
+      "metrics": {
+        "tokens_per_second": 60.0000000375,
+        "eval_count": 32,
+        "prompt_eval_count": 4128,
+        "eval_duration": 533333333,
+        "prompt_eval_duration": null,
+        "load_duration": 20000000,
+        "total_duration": null,
+        "done_reason": "length"
+      },
+      "raw_final": {
+        "eval_count": 32,
+        "eval_duration": 533333333,
+        "prompt_eval_count": 64,
+        "load_duration": 20000000,
+        "done_reason": "length"
+      },
+      "wall_seconds": 0.5533333333333333,
+      "first_token_seconds": 0.12000000000000001,
+      "runner_rss_peak_bytes": 2684354560.0,
+      "cold_requested": false,
+      "context_probe": {
+        "requested_words": 4096,
+        "num_ctx": 8192,
+        "outcome": "marker_recalled"
+      }
+    },
+    {
+      "simulated": true,
+      "id": "context-32768-words-12000",
+      "model": "fixture-qwen2.5:3b",
+      "status": "ok",
+      "prompt": "[SIMULATED] prefix + 12000 filler words + tail",
+      "num_ctx": 32768,
+      "num_predict": 32,
+      "response": "PREFIX_59327 TAIL_82614",
+      "metrics": {
+        "tokens_per_second": 60.0000000375,
+        "eval_count": 32,
+        "prompt_eval_count": 12032,
+        "eval_duration": 533333333,
+        "prompt_eval_duration": null,
+        "load_duration": 20000000,
+        "total_duration": null,
+        "done_reason": "length"
+      },
+      "raw_final": {
+        "eval_count": 32,
+        "eval_duration": 533333333,
+        "prompt_eval_count": 64,
+        "load_duration": 20000000,
+        "done_reason": "length"
+      },
+      "wall_seconds": 0.5533333333333333,
+      "first_token_seconds": 0.12000000000000001,
+      "runner_rss_peak_bytes": 2684354560.0,
+      "cold_requested": false,
+      "context_probe": {
+        "requested_words": 12000,
+        "num_ctx": 32768,
+        "outcome": "marker_recalled"
+      }
+    }
+  ]
+}

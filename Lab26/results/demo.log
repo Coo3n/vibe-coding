@@ -1,0 +1,67 @@
+DAY 26 - ИМИТАЦИЯ / SIMULATION - NOT HARDWARE MEASUREMENTS
+$ python3 Lab26/benchmark.py --simulate
+No GPU used; hardware benchmark not performed
+
+All model sizes, timings, token counts and answers are synthetic fixtures.
+fixture-qwen2.5:1.5b: 1.000 GiB; Q4_K_M (fixture); 1.5b (fixture)
+fixture-qwen2.5:3b: 2.000 GiB; Q4_K_M (fixture); 3b (fixture)
+
+id | model | wall(s) | TTFT(s) | output tokens | tok/s | RSS(GiB)
+explain-cold | fixture-qwen2.5:1.5b | 2.28 | 1.10 | 128 | 100.00 | 1.250
+explain-warm | fixture-qwen2.5:1.5b | 1.30 | 0.12 | 128 | 100.00 | 1.250
+code-cold | fixture-qwen2.5:1.5b | 2.28 | 1.10 | 128 | 100.00 | 1.250
+code-warm | fixture-qwen2.5:1.5b | 1.30 | 0.12 | 128 | 100.00 | 1.250
+reason-cold | fixture-qwen2.5:1.5b | 2.28 | 1.10 | 128 | 100.00 | 1.250
+reason-warm | fixture-qwen2.5:1.5b | 1.30 | 0.12 | 128 | 100.00 | 1.250
+output-short | fixture-qwen2.5:1.5b | 0.34 | 0.12 | 32 | 100.00 | 1.250
+output-long | fixture-qwen2.5:1.5b | 2.58 | 0.12 | 256 | 100.00 | 1.250
+context-1024-words-128 | fixture-qwen2.5:1.5b | 0.34 | 0.12 | 32 | 100.00 | 1.250
+  effective input=160 tokens; marker_recalled
+context-1024-words-4096 | fixture-qwen2.5:1.5b | 0.34 | 0.12 | 32 | 100.00 | 1.250
+  effective input=992 tokens; input_truncation_or_retrieval_failure
+context-8192-words-4096 | fixture-qwen2.5:1.5b | 0.34 | 0.12 | 32 | 100.00 | 1.250
+  effective input=4128 tokens; marker_recalled
+context-32768-words-12000 | fixture-qwen2.5:1.5b | 0.34 | 0.12 | 32 | 100.00 | 1.250
+  effective input=12032 tokens; marker_recalled
+explain-cold | fixture-qwen2.5:3b | 3.13 | 1.10 | 128 | 60.00 | 2.500
+explain-warm | fixture-qwen2.5:3b | 2.15 | 0.12 | 128 | 60.00 | 2.500
+code-cold | fixture-qwen2.5:3b | 3.13 | 1.10 | 128 | 60.00 | 2.500
+code-warm | fixture-qwen2.5:3b | 2.15 | 0.12 | 128 | 60.00 | 2.500
+reason-cold | fixture-qwen2.5:3b | 3.13 | 1.10 | 128 | 60.00 | 2.500
+reason-warm | fixture-qwen2.5:3b | 2.15 | 0.12 | 128 | 60.00 | 2.500
+output-short | fixture-qwen2.5:3b | 0.55 | 0.12 | 32 | 60.00 | 2.500
+output-long | fixture-qwen2.5:3b | 4.29 | 0.12 | 256 | 60.00 | 2.500
+context-1024-words-128 | fixture-qwen2.5:3b | 0.55 | 0.12 | 32 | 60.00 | 2.500
+  effective input=160 tokens; marker_recalled
+context-1024-words-4096 | fixture-qwen2.5:3b | 0.55 | 0.12 | 32 | 60.00 | 2.500
+  effective input=992 tokens; input_truncation_or_retrieval_failure
+context-8192-words-4096 | fixture-qwen2.5:3b | 0.55 | 0.12 | 32 | 60.00 | 2.500
+  effective input=4128 tokens; marker_recalled
+context-32768-words-12000 | fixture-qwen2.5:3b | 0.55 | 0.12 | 32 | 60.00 | 2.500
+  effective input=12032 tokens; marker_recalled
+
+Selected exact model responses (warm runs):
+
+> fixture-qwen2.5:1.5b / explain-warm
+[SIMULATED ANSWER] Air molecules scatter short blue wavelengths more than red.
+
+> fixture-qwen2.5:1.5b / code-warm
+[SIMULATED ANSWER] def unique_stable(items):     return list(dict.fromkeys(items))
+
+> fixture-qwen2.5:1.5b / reason-warm
+[SIMULATED ANSWER] 120 / 3 = 40; 9 * 40 = 360; 500 - 360 = 140 rubles.
+
+> fixture-qwen2.5:3b / explain-warm
+[SIMULATED ANSWER] Air molecules scatter short blue wavelengths more than red.
+
+> fixture-qwen2.5:3b / code-warm
+[SIMULATED ANSWER] def unique_stable(items):     return list(dict.fromkeys(items))
+
+> fixture-qwen2.5:3b / reason-warm
+[SIMULATED ANSWER] 120 / 3 = 40; 9 * 40 = 360; 500 - 360 = 140 rubles.
+
+Cold means unloaded model, NOT cleared OS filesystem cache.
+tok/s = eval_count / eval_duration; TTFT includes load and prefill.
+RSS samples do not equal all unified/Metal memory.
+Context boundary SIMULATED, not tested. Hardware maximum NOT MEASURED.
+Fixture JSON is not an Ollama API response; use real mode for actual measurements.
