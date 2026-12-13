@@ -1,0 +1,56 @@
+ИМИТАЦИЯ — gold-aware fixture; не Ollama/Cloud, не измерение качества LLM.
+Q01 full    correct=True chars=2355 latency=0
+Q01 trimmed correct=True chars=596 latency=0
+Q02 full    correct=True chars=2028 latency=0
+Q02 trimmed correct=True chars=599 latency=0
+Q03 full    correct=True chars=2832 latency=0
+Q03 trimmed correct=False chars=597 latency=0
+Q04 full    correct=True chars=3002 latency=0
+Q04 trimmed correct=True chars=595 latency=0
+Q05 full    correct=True chars=2630 latency=0
+Q05 trimmed correct=True chars=598 latency=0
+Q06 full    correct=True chars=2780 latency=0
+Q06 trimmed correct=True chars=597 latency=0
+Q07 full    correct=True chars=2542 latency=0
+Q07 trimmed correct=True chars=594 latency=0
+Q08 full    correct=True chars=1930 latency=0
+Q08 trimmed correct=True chars=592 latency=0
+T09 full    correct=True chars=2302 latency=0
+T09 trimmed correct=True chars=597 latency=0
+T10 full    correct=True chars=2780 latency=0
+T10 trimmed correct=True chars=597 latency=0
+{
+  "backend": "fixture",
+  "model": "fixture-not-a-model",
+  "budget": 600,
+  "experiment_version": "v2-extractive",
+  "simulation": true,
+  "provenance": "ИМИТАЦИЯ: fixture knows gold; timings are synthetic zero, no token/cost measurements",
+  "retrieval": "Day21 hashed-tfidf-v1, no network embeddings, top4",
+  "cost": null,
+  "cost_note": "No monetary price supplied; not inferred from tokens.",
+  "status": "completed",
+  "summary": {
+    "modes": {
+      "full": {
+        "correct": 10,
+        "total": 10,
+        "valid": 10,
+        "context_chars": 25181,
+        "latency_seconds": 0,
+        "prompt_tokens": 0
+      },
+      "trimmed": {
+        "correct": 9,
+        "total": 10,
+        "valid": 10,
+        "context_chars": 5962,
+        "latency_seconds": 0,
+        "prompt_tokens": 0
+      }
+    },
+    "lost_correctness": [
+      "Q03"
+    ]
+  }
+}
