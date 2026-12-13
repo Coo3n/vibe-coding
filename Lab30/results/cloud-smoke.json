@@ -1,0 +1,10 @@
+{
+  "kind": "REAL cloud through authenticated loopback proxy",
+  "model": "coder",
+  "usage": {
+    "input": 46,
+    "output": 94
+  },
+  "answer": "Indexes are separate data structures (e.g., B-trees) that must be updated on every INSERT, UPDATE, or DELETE, adding extra I/O and CPU work to each write operation. More indexes mean more structures to maintain, increasing write latency and reducing throughput. Additionally, index updates can cause page splits, fragmentation, and lock contention, further degrading write performance.",
+  "credentials": "server-side only; omitted"
+}

@@ -1,0 +1,54 @@
+SIMULATION - FIXTURES, NOT REAL MODEL CALLS
+No real local/cloud inference. Token counts are fixtures.
+
+ONLINE / fixture scenarios
+01 private=False route=local reason=local-first
+02 private=False route=local reason=local-first
+03 private=False route=local reason=local-first
+04 private=False route=local reason=local-first
+05 private=False route=local reason=local-first
+06 private=False route=local reason=local-first
+07 private=True  route=local reason=local-first
+08 private=True  route=local reason=local-first
+09 private=True  route=local reason=local-first
+10 private=True  route=local reason=local-first
+11 private=False route=cloud reason=deterministic complexity gate
+12 private=False route=cloud reason=deterministic complexity gate
+13 private=False route=cloud reason=deterministic complexity gate
+14 private=False route=cloud reason=deterministic complexity gate
+15 private=False route=cloud reason=deterministic complexity gate
+16 private=False route=cloud reason=deterministic complexity gate
+17 private=True  route=local reason=local-first
+18 private=True  route=local reason=local-first
+19 private=False route=local reason=local-first
+20 private=False route=local reason=local-first
+Routes: {'local': 14, 'cloud': 6}
+FIXTURE tariff scenario: $0.000450; allcloud fixture: $0.001500
+
+OFFLINE / fixture scenarios
+01 private=False route=local reason=local-first
+02 private=False route=local reason=local-first
+03 private=False route=local reason=local-first
+04 private=False route=local reason=local-first
+05 private=False route=local reason=local-first
+06 private=False route=local reason=local-first
+07 private=True  route=local reason=local-first
+08 private=True  route=local reason=local-first
+09 private=True  route=local reason=local-first
+10 private=True  route=local reason=local-first
+11 private=False route=local reason=local-first
+12 private=False route=local reason=local-first
+13 private=False route=local reason=local-first
+14 private=False route=local reason=local-first
+15 private=False route=local reason=local-first
+16 private=False route=local reason=local-first
+17 private=True  route=local reason=local-first
+18 private=True  route=local reason=local-first
+19 private=False route=local reason=local-first
+20 private=False route=local reason=local-first
+Routes: {'local': 20}
+FIXTURE tariff scenario: $0.000000; allcloud fixture: $0.001500
+
+REAL CLOUD SMOKE (separate prior run): coder; 46 input / 94 output tokens.
+Private: never cloud. Offline: deny-cloud app policy; physical disconnect not tested.
+Cloud provider retention unknown. No real GPU benchmark in this simulation.

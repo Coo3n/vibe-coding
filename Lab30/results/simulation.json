@@ -1,0 +1,735 @@
+{
+  "mode": "SIMULATION - FIXTURES, NOT REAL MODEL CALLS",
+  "actual_network_calls": 0,
+  "tariff_scenario_usd_per_million": {
+    "input": 1,
+    "output": 2
+  },
+  "limitations": [
+    "All 40 online/offline model responses and token counts are fixed fixtures.",
+    "No actual cloud cost, provider exposure or retention is measured here.",
+    "Real cloud smoke is separate in cloud-smoke.json, not this benchmark.",
+    "No Ollama inference or physical disconnect tested; real CLI remains runnable."
+  ],
+  "online": {
+    "routes": {
+      "local": 14,
+      "cloud": 6
+    },
+    "fixture_cloud_tariff_scenario_usd": 0.00045,
+    "fixture_allcloud_tariff_scenario_usd": 0.0014999999999999998,
+    "fixture_cloud_attempted_prompt_bytes": 464,
+    "fixture_local_only_prompt_bytes": 806,
+    "requests": [
+      {
+        "route": "local",
+        "private": false,
+        "offline": false,
+        "prompt_bytes": 30,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 1
+      },
+      {
+        "route": "local",
+        "private": false,
+        "offline": false,
+        "prompt_bytes": 38,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 2
+      },
+      {
+        "route": "local",
+        "private": false,
+        "offline": false,
+        "prompt_bytes": 79,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 3
+      },
+      {
+        "route": "local",
+        "private": false,
+        "offline": false,
+        "prompt_bytes": 53,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 4
+      },
+      {
+        "route": "local",
+        "private": false,
+        "offline": false,
+        "prompt_bytes": 30,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 5
+      },
+      {
+        "route": "local",
+        "private": false,
+        "offline": false,
+        "prompt_bytes": 45,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 6
+      },
+      {
+        "route": "local",
+        "private": true,
+        "offline": false,
+        "prompt_bytes": 66,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 7
+      },
+      {
+        "route": "local",
+        "private": true,
+        "offline": false,
+        "prompt_bytes": 64,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 8
+      },
+      {
+        "route": "local",
+        "private": true,
+        "offline": false,
+        "prompt_bytes": 57,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 9
+      },
+      {
+        "route": "local",
+        "private": true,
+        "offline": false,
+        "prompt_bytes": 61,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 10
+      },
+      {
+        "route": "cloud",
+        "private": false,
+        "offline": false,
+        "prompt_bytes": 79,
+        "cloud_attempted_prompt_bytes": 79,
+        "cloud_attempted": true,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {
+          "input": 45,
+          "output": 15
+        },
+        "reason": "deterministic complexity gate",
+        "elapsed_s": 0.0,
+        "id": 11
+      },
+      {
+        "route": "cloud",
+        "private": false,
+        "offline": false,
+        "prompt_bytes": 83,
+        "cloud_attempted_prompt_bytes": 83,
+        "cloud_attempted": true,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {
+          "input": 45,
+          "output": 15
+        },
+        "reason": "deterministic complexity gate",
+        "elapsed_s": 0.0,
+        "id": 12
+      },
+      {
+        "route": "cloud",
+        "private": false,
+        "offline": false,
+        "prompt_bytes": 72,
+        "cloud_attempted_prompt_bytes": 72,
+        "cloud_attempted": true,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {
+          "input": 45,
+          "output": 15
+        },
+        "reason": "deterministic complexity gate",
+        "elapsed_s": 0.0,
+        "id": 13
+      },
+      {
+        "route": "cloud",
+        "private": false,
+        "offline": false,
+        "prompt_bytes": 74,
+        "cloud_attempted_prompt_bytes": 74,
+        "cloud_attempted": true,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {
+          "input": 45,
+          "output": 15
+        },
+        "reason": "deterministic complexity gate",
+        "elapsed_s": 0.0,
+        "id": 14
+      },
+      {
+        "route": "cloud",
+        "private": false,
+        "offline": false,
+        "prompt_bytes": 78,
+        "cloud_attempted_prompt_bytes": 78,
+        "cloud_attempted": true,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {
+          "input": 45,
+          "output": 15
+        },
+        "reason": "deterministic complexity gate",
+        "elapsed_s": 0.0,
+        "id": 15
+      },
+      {
+        "route": "cloud",
+        "private": false,
+        "offline": false,
+        "prompt_bytes": 78,
+        "cloud_attempted_prompt_bytes": 78,
+        "cloud_attempted": true,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {
+          "input": 45,
+          "output": 15
+        },
+        "reason": "deterministic complexity gate",
+        "elapsed_s": 0.0,
+        "id": 16
+      },
+      {
+        "route": "local",
+        "private": true,
+        "offline": false,
+        "prompt_bytes": 96,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 17
+      },
+      {
+        "route": "local",
+        "private": true,
+        "offline": false,
+        "prompt_bytes": 80,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 18
+      },
+      {
+        "route": "local",
+        "private": false,
+        "offline": false,
+        "prompt_bytes": 49,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 19
+      },
+      {
+        "route": "local",
+        "private": false,
+        "offline": false,
+        "prompt_bytes": 58,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 20
+      }
+    ]
+  },
+  "offline": {
+    "routes": {
+      "local": 20
+    },
+    "fixture_cloud_tariff_scenario_usd": 0.0,
+    "fixture_allcloud_tariff_scenario_usd": 0.0014999999999999998,
+    "fixture_cloud_attempted_prompt_bytes": 0,
+    "fixture_local_only_prompt_bytes": 1270,
+    "requests": [
+      {
+        "route": "local",
+        "private": false,
+        "offline": true,
+        "prompt_bytes": 30,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 1
+      },
+      {
+        "route": "local",
+        "private": false,
+        "offline": true,
+        "prompt_bytes": 38,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 2
+      },
+      {
+        "route": "local",
+        "private": false,
+        "offline": true,
+        "prompt_bytes": 79,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 3
+      },
+      {
+        "route": "local",
+        "private": false,
+        "offline": true,
+        "prompt_bytes": 53,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 4
+      },
+      {
+        "route": "local",
+        "private": false,
+        "offline": true,
+        "prompt_bytes": 30,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 5
+      },
+      {
+        "route": "local",
+        "private": false,
+        "offline": true,
+        "prompt_bytes": 45,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 6
+      },
+      {
+        "route": "local",
+        "private": true,
+        "offline": true,
+        "prompt_bytes": 66,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 7
+      },
+      {
+        "route": "local",
+        "private": true,
+        "offline": true,
+        "prompt_bytes": 64,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 8
+      },
+      {
+        "route": "local",
+        "private": true,
+        "offline": true,
+        "prompt_bytes": 57,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 9
+      },
+      {
+        "route": "local",
+        "private": true,
+        "offline": true,
+        "prompt_bytes": 61,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 10
+      },
+      {
+        "route": "local",
+        "private": false,
+        "offline": true,
+        "prompt_bytes": 79,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 11
+      },
+      {
+        "route": "local",
+        "private": false,
+        "offline": true,
+        "prompt_bytes": 83,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 12
+      },
+      {
+        "route": "local",
+        "private": false,
+        "offline": true,
+        "prompt_bytes": 72,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 13
+      },
+      {
+        "route": "local",
+        "private": false,
+        "offline": true,
+        "prompt_bytes": 74,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 14
+      },
+      {
+        "route": "local",
+        "private": false,
+        "offline": true,
+        "prompt_bytes": 78,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 15
+      },
+      {
+        "route": "local",
+        "private": false,
+        "offline": true,
+        "prompt_bytes": 78,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 16
+      },
+      {
+        "route": "local",
+        "private": true,
+        "offline": true,
+        "prompt_bytes": 96,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 17
+      },
+      {
+        "route": "local",
+        "private": true,
+        "offline": true,
+        "prompt_bytes": 80,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 18
+      },
+      {
+        "route": "local",
+        "private": false,
+        "offline": true,
+        "prompt_bytes": 49,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 19
+      },
+      {
+        "route": "local",
+        "private": false,
+        "offline": true,
+        "prompt_bytes": 58,
+        "cloud_attempted_prompt_bytes": 0,
+        "cloud_attempted": false,
+        "cloud_exposure": "fixture-only; no actual provider exposure",
+        "local_usage": {
+          "input": 40,
+          "output": 12
+        },
+        "cloud_usage": {},
+        "reason": "local-first",
+        "elapsed_s": 0.0,
+        "id": 20
+      }
+    ]
+  }
+}
