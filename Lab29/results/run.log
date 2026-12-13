@@ -1,0 +1,140 @@
+ИМИТАЦИЯ: synthetic fixtures; no Ollama calls or hardware measurements
+7 configurations x 10 fixed questions. Quantization metadata is NOT verified.
+
+SIMULATED baseline-q4 qwen2.5:3b ctx=2048
+  arithmetic: PASS fixture_response={"answer": 42} synthetic_TTFT=0.32s
+  inventory: PASS fixture_response={"answer": 17} synthetic_TTFT=0.321s
+  percentage: PASS fixture_response={"answer": 15} synthetic_TTFT=0.322s
+  equation: PASS fixture_response={"answer": 8} synthetic_TTFT=0.323s
+  perimeter: PASS fixture_response={"answer": 24} synthetic_TTFT=0.324s
+  sequence: PASS fixture_response={"answer": 21} synthetic_TTFT=0.325s
+  median: PASS fixture_response={"answer": 9} synthetic_TTFT=0.326s
+  logic: PASS fixture_response={"answer": 5} synthetic_TTFT=0.327s
+  time: PASS fixture_response={"answer": 14} synthetic_TTFT=0.328s
+  remainder: PASS fixture_response={"answer": 3} synthetic_TTFT=0.329s
+
+SIMULATED same-size-q8 qwen2.5:3b-instruct-q8_0 ctx=2048
+  arithmetic: PASS fixture_response={"answer": 42} synthetic_TTFT=0.46s
+  inventory: PASS fixture_response={"answer": 17} synthetic_TTFT=0.461s
+  percentage: PASS fixture_response={"answer": 15} synthetic_TTFT=0.462s
+  equation: PASS fixture_response={"answer": 8} synthetic_TTFT=0.463s
+  perimeter: PASS fixture_response={"answer": 24} synthetic_TTFT=0.464s
+  sequence: PASS fixture_response={"answer": 21} synthetic_TTFT=0.465s
+  median: PASS fixture_response={"answer": 9} synthetic_TTFT=0.466s
+  logic: PASS fixture_response={"answer": 5} synthetic_TTFT=0.467s
+  time: PASS fixture_response={"answer": 14} synthetic_TTFT=0.468s
+  remainder: PASS fixture_response={"answer": 3} synthetic_TTFT=0.469s
+
+SIMULATED smaller-q4 qwen2.5:1.5b ctx=2048
+  arithmetic: PASS fixture_response={"answer": 42} synthetic_TTFT=0.17s
+  inventory: PASS fixture_response={"answer": 17} synthetic_TTFT=0.171s
+  percentage: PASS fixture_response={"answer": 15} synthetic_TTFT=0.172s
+  equation: PASS fixture_response={"answer": 8} synthetic_TTFT=0.173s
+  perimeter: PASS fixture_response={"answer": 24} synthetic_TTFT=0.174s
+  sequence: PASS fixture_response={"answer": 21} synthetic_TTFT=0.175s
+  median: PASS fixture_response={"answer": 9} synthetic_TTFT=0.176s
+  logic: FAIL fixture_response={"answer": 6} synthetic_TTFT=0.177s
+  time: PASS fixture_response={"answer": 14} synthetic_TTFT=0.178s
+  remainder: PASS fixture_response={"answer": 3} synthetic_TTFT=0.179s
+
+SIMULATED context-512 qwen2.5:3b ctx=512
+  arithmetic: PASS fixture_response={"answer": 42} synthetic_TTFT=0.25s
+  inventory: PASS fixture_response={"answer": 17} synthetic_TTFT=0.251s
+  percentage: PASS fixture_response={"answer": 15} synthetic_TTFT=0.252s
+  equation: PASS fixture_response={"answer": 8} synthetic_TTFT=0.253s
+  perimeter: PASS fixture_response={"answer": 24} synthetic_TTFT=0.254s
+  sequence: PASS fixture_response={"answer": 21} synthetic_TTFT=0.255s
+  median: PASS fixture_response={"answer": 9} synthetic_TTFT=0.256s
+  logic: FAIL fixture_response={"answer": 6} synthetic_TTFT=0.257s
+  time: PASS fixture_response={"answer": 14} synthetic_TTFT=0.258s
+  remainder: PASS fixture_response={"answer": 3} synthetic_TTFT=0.259s
+
+SIMULATED context-8192 qwen2.5:3b ctx=8192
+  arithmetic: PASS fixture_response={"answer": 42} synthetic_TTFT=0.43s
+  inventory: PASS fixture_response={"answer": 17} synthetic_TTFT=0.431s
+  percentage: PASS fixture_response={"answer": 15} synthetic_TTFT=0.432s
+  equation: PASS fixture_response={"answer": 8} synthetic_TTFT=0.433s
+  perimeter: PASS fixture_response={"answer": 24} synthetic_TTFT=0.434s
+  sequence: PASS fixture_response={"answer": 21} synthetic_TTFT=0.435s
+  median: PASS fixture_response={"answer": 9} synthetic_TTFT=0.436s
+  logic: PASS fixture_response={"answer": 5} synthetic_TTFT=0.437s
+  time: PASS fixture_response={"answer": 14} synthetic_TTFT=0.438s
+  remainder: PASS fixture_response={"answer": 3} synthetic_TTFT=0.439s
+
+SIMULATED prompt-deliberate qwen2.5:3b ctx=2048
+  arithmetic: PASS fixture_response={"answer": 42} synthetic_TTFT=0.37s
+  inventory: PASS fixture_response={"answer": 17} synthetic_TTFT=0.371s
+  percentage: PASS fixture_response={"answer": 15} synthetic_TTFT=0.372s
+  equation: PASS fixture_response={"answer": 8} synthetic_TTFT=0.373s
+  perimeter: PASS fixture_response={"answer": 24} synthetic_TTFT=0.374s
+  sequence: PASS fixture_response={"answer": 21} synthetic_TTFT=0.375s
+  median: PASS fixture_response={"answer": 9} synthetic_TTFT=0.376s
+  logic: PASS fixture_response={"answer": 5} synthetic_TTFT=0.377s
+  time: PASS fixture_response={"answer": 14} synthetic_TTFT=0.378s
+  remainder: PASS fixture_response={"answer": 3} synthetic_TTFT=0.379s
+
+SIMULATED prompt-fewshot qwen2.5:3b ctx=2048
+  arithmetic: PASS fixture_response={"answer": 42} synthetic_TTFT=0.29s
+  inventory: PASS fixture_response={"answer": 17} synthetic_TTFT=0.291s
+  percentage: PASS fixture_response={"answer": 15} synthetic_TTFT=0.292s
+  equation: PASS fixture_response={"answer": 8} synthetic_TTFT=0.293s
+  perimeter: PASS fixture_response={"answer": 24} synthetic_TTFT=0.294s
+  sequence: PASS fixture_response={"answer": 21} synthetic_TTFT=0.295s
+  median: PASS fixture_response={"answer": 9} synthetic_TTFT=0.296s
+  logic: PASS fixture_response={"answer": 5} synthetic_TTFT=0.297s
+  time: PASS fixture_response={"answer": 14} synthetic_TTFT=0.298s
+  remainder: PASS fixture_response={"answer": 3} synthetic_TTFT=0.299s
+
+# Day29 — local model optimization
+
+**ИМИТАЦИЯ / SIMULATION: all timings, memory, disk sizes and metadata below are synthetic fixtures, NOT hardware measurements. Selected config is a demo choice only.**
+
+Selection rule (declared before run): highest correct/10 among complete, error-free variants, then lowest median warm TTFT, then lowest observed RSS.
+
+| Variant | Correct | TTFT median s | Decode tok/s | Peak RSS GiB | Disk GiB | Status |
+|---|---:|---:|---:|---:|---:|---|
+| baseline-q4 | 10/10 | 0.325 | 35.000 | 2.400 | 1.800 | complete |
+| same-size-q8 | 10/10 | 0.465 | 26.000 | 3.800 | 3.100 | complete |
+| smaller-q4 | 9/10 | 0.174 | 58.000 | 1.500 | 1.000 | complete |
+| context-512 | 9/10 | 0.255 | 37.000 | 2.100 | 1.800 | complete |
+| context-8192 | 10/10 | 0.434 | 33.000 | 3.200 | 1.800 | complete |
+| prompt-deliberate | 10/10 | 0.374 | 34.000 | 2.400 | 1.800 | complete |
+| prompt-fewshot | 10/10 | 0.294 | 36.000 | 2.400 | 1.800 | complete |
+
+## Chosen configuration
+
+```json
+{
+  "name": "prompt-fewshot",
+  "model": "qwen2.5:3b",
+  "context": 2048,
+  "template": "fewshot",
+  "quantization": "Q4_K_M",
+  "parameters": "3.1B"
+}
+```
+
+## Per-question correctness
+
+| Question | baseline-q4 | same-size-q8 | smaller-q4 | context-512 | context-8192 | prompt-deliberate | prompt-fewshot |
+|---|---|---|---|---|---|---|---|
+| arithmetic | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| inventory | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| percentage | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| equation | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| perimeter | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| sequence | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| median | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| logic | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ |
+| time | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| remainder | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+
+## Simulation limitations
+
+- ИМИТАЦИЯ: answers and TTFT/tps/RSS/disk values are synthetic fixtures.
+- No Ollama request, model download, hardware timing, RAM sampling or quantization verification occurred.
+- Correctness is evaluated by the real exact-JSON grader against fixed gold answers.
+- prompt-fewshot is a demonstration choice from fixtures, not a measured model recommendation.
+- Full real-run methodology is documented in Lab29/README.md; this report is not evidence of it.
+
+END SIMULATION: demo choice only, no real quantization/performance claims.

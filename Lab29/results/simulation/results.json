@@ -1,0 +1,961 @@
+{
+  "schema_version": 1,
+  "simulation": true,
+  "notice": "ИМИТАЦИЯ: synthetic fixtures; no Ollama calls or hardware measurements",
+  "questions": [
+    {
+      "id": "arithmetic",
+      "question": "Compute 6 * 7.",
+      "answer": 42
+    },
+    {
+      "id": "inventory",
+      "question": "A shop has 30 books, sells 18 and receives 5. How many books remain?",
+      "answer": 17
+    },
+    {
+      "id": "percentage",
+      "question": "What is 25 percent of 60?",
+      "answer": 15
+    },
+    {
+      "id": "equation",
+      "question": "Solve for x: 3*x + 5 = 29.",
+      "answer": 8
+    },
+    {
+      "id": "perimeter",
+      "question": "A rectangle has sides 7 and 5. What is its perimeter?",
+      "answer": 24
+    },
+    {
+      "id": "sequence",
+      "question": "What is the next integer: 1, 1, 2, 3, 5, 8, 13, ...?",
+      "answer": 21
+    },
+    {
+      "id": "median",
+      "question": "Find the median of these numbers: 2, 17, 9, 4, 12.",
+      "answer": 9
+    },
+    {
+      "id": "logic",
+      "question": "A box has 4 red and 5 blue balls. Without looking, what is the minimum number to draw to guarantee at least one blue ball? No replacement.",
+      "answer": 5
+    },
+    {
+      "id": "time",
+      "question": "A train leaves at 09:35 and arrives at 09:49 on the same day. How many minutes did it travel?",
+      "answer": 14
+    },
+    {
+      "id": "remainder",
+      "question": "What is the remainder when 38 is divided by 7?",
+      "answer": 3
+    }
+  ],
+  "prompt_templates": {
+    "concise": "Return only a JSON object with one integer field \"answer\".\nQuestion: {question}",
+    "deliberate": "Solve the problem carefully. Check your arithmetic and logical assumptions silently. Do not output reasoning. Return only a JSON object with one integer field \"answer\".\nProblem: {question}",
+    "fewshot": "Return only JSON with integer field \"answer\".\nExample: What is 2 + 3? -> {{\"answer\":5}}\nExample: What is 10 - 6? -> {{\"answer\":4}}\nQuestion: {question}"
+  },
+  "variants": [
+    {
+      "config": {
+        "name": "baseline-q4",
+        "model": "qwen2.5:3b",
+        "context": 2048,
+        "template": "concise",
+        "quantization": "Q4_K_M",
+        "parameters": "3.1B"
+      },
+      "status": "complete",
+      "metadata": {
+        "source": "synthetic fixture; not /api/show or /api/tags",
+        "disk_bytes": 1932735283
+      },
+      "samples": [
+        {
+          "source": "synthetic fixture",
+          "question_id": "arithmetic",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: Compute 6 * 7.",
+          "expected": 42,
+          "response": "{\"answer\": 42}",
+          "correct": true,
+          "ttft_seconds": 0.32,
+          "tokens_per_second": 35,
+          "ollama_rss_peak_bytes": 2576980377
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "inventory",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: A shop has 30 books, sells 18 and receives 5. How many books remain?",
+          "expected": 17,
+          "response": "{\"answer\": 17}",
+          "correct": true,
+          "ttft_seconds": 0.321,
+          "tokens_per_second": 35,
+          "ollama_rss_peak_bytes": 2576980377
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "percentage",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: What is 25 percent of 60?",
+          "expected": 15,
+          "response": "{\"answer\": 15}",
+          "correct": true,
+          "ttft_seconds": 0.322,
+          "tokens_per_second": 35,
+          "ollama_rss_peak_bytes": 2576980377
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "equation",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: Solve for x: 3*x + 5 = 29.",
+          "expected": 8,
+          "response": "{\"answer\": 8}",
+          "correct": true,
+          "ttft_seconds": 0.323,
+          "tokens_per_second": 35,
+          "ollama_rss_peak_bytes": 2576980377
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "perimeter",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: A rectangle has sides 7 and 5. What is its perimeter?",
+          "expected": 24,
+          "response": "{\"answer\": 24}",
+          "correct": true,
+          "ttft_seconds": 0.324,
+          "tokens_per_second": 35,
+          "ollama_rss_peak_bytes": 2576980377
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "sequence",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: What is the next integer: 1, 1, 2, 3, 5, 8, 13, ...?",
+          "expected": 21,
+          "response": "{\"answer\": 21}",
+          "correct": true,
+          "ttft_seconds": 0.325,
+          "tokens_per_second": 35,
+          "ollama_rss_peak_bytes": 2576980377
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "median",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: Find the median of these numbers: 2, 17, 9, 4, 12.",
+          "expected": 9,
+          "response": "{\"answer\": 9}",
+          "correct": true,
+          "ttft_seconds": 0.326,
+          "tokens_per_second": 35,
+          "ollama_rss_peak_bytes": 2576980377
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "logic",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: A box has 4 red and 5 blue balls. Without looking, what is the minimum number to draw to guarantee at least one blue ball? No replacement.",
+          "expected": 5,
+          "response": "{\"answer\": 5}",
+          "correct": true,
+          "ttft_seconds": 0.327,
+          "tokens_per_second": 35,
+          "ollama_rss_peak_bytes": 2576980377
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "time",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: A train leaves at 09:35 and arrives at 09:49 on the same day. How many minutes did it travel?",
+          "expected": 14,
+          "response": "{\"answer\": 14}",
+          "correct": true,
+          "ttft_seconds": 0.328,
+          "tokens_per_second": 35,
+          "ollama_rss_peak_bytes": 2576980377
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "remainder",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: What is the remainder when 38 is divided by 7?",
+          "expected": 3,
+          "response": "{\"answer\": 3}",
+          "correct": true,
+          "ttft_seconds": 0.329,
+          "tokens_per_second": 35,
+          "ollama_rss_peak_bytes": 2576980377
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "same-size-q8",
+        "model": "qwen2.5:3b-instruct-q8_0",
+        "context": 2048,
+        "template": "concise",
+        "quantization": "Q8_0",
+        "parameters": "3.1B"
+      },
+      "status": "complete",
+      "metadata": {
+        "source": "synthetic fixture; not /api/show or /api/tags",
+        "disk_bytes": 3328599654
+      },
+      "samples": [
+        {
+          "source": "synthetic fixture",
+          "question_id": "arithmetic",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: Compute 6 * 7.",
+          "expected": 42,
+          "response": "{\"answer\": 42}",
+          "correct": true,
+          "ttft_seconds": 0.46,
+          "tokens_per_second": 26,
+          "ollama_rss_peak_bytes": 4080218931
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "inventory",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: A shop has 30 books, sells 18 and receives 5. How many books remain?",
+          "expected": 17,
+          "response": "{\"answer\": 17}",
+          "correct": true,
+          "ttft_seconds": 0.461,
+          "tokens_per_second": 26,
+          "ollama_rss_peak_bytes": 4080218931
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "percentage",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: What is 25 percent of 60?",
+          "expected": 15,
+          "response": "{\"answer\": 15}",
+          "correct": true,
+          "ttft_seconds": 0.462,
+          "tokens_per_second": 26,
+          "ollama_rss_peak_bytes": 4080218931
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "equation",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: Solve for x: 3*x + 5 = 29.",
+          "expected": 8,
+          "response": "{\"answer\": 8}",
+          "correct": true,
+          "ttft_seconds": 0.463,
+          "tokens_per_second": 26,
+          "ollama_rss_peak_bytes": 4080218931
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "perimeter",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: A rectangle has sides 7 and 5. What is its perimeter?",
+          "expected": 24,
+          "response": "{\"answer\": 24}",
+          "correct": true,
+          "ttft_seconds": 0.464,
+          "tokens_per_second": 26,
+          "ollama_rss_peak_bytes": 4080218931
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "sequence",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: What is the next integer: 1, 1, 2, 3, 5, 8, 13, ...?",
+          "expected": 21,
+          "response": "{\"answer\": 21}",
+          "correct": true,
+          "ttft_seconds": 0.465,
+          "tokens_per_second": 26,
+          "ollama_rss_peak_bytes": 4080218931
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "median",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: Find the median of these numbers: 2, 17, 9, 4, 12.",
+          "expected": 9,
+          "response": "{\"answer\": 9}",
+          "correct": true,
+          "ttft_seconds": 0.466,
+          "tokens_per_second": 26,
+          "ollama_rss_peak_bytes": 4080218931
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "logic",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: A box has 4 red and 5 blue balls. Without looking, what is the minimum number to draw to guarantee at least one blue ball? No replacement.",
+          "expected": 5,
+          "response": "{\"answer\": 5}",
+          "correct": true,
+          "ttft_seconds": 0.467,
+          "tokens_per_second": 26,
+          "ollama_rss_peak_bytes": 4080218931
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "time",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: A train leaves at 09:35 and arrives at 09:49 on the same day. How many minutes did it travel?",
+          "expected": 14,
+          "response": "{\"answer\": 14}",
+          "correct": true,
+          "ttft_seconds": 0.468,
+          "tokens_per_second": 26,
+          "ollama_rss_peak_bytes": 4080218931
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "remainder",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: What is the remainder when 38 is divided by 7?",
+          "expected": 3,
+          "response": "{\"answer\": 3}",
+          "correct": true,
+          "ttft_seconds": 0.469,
+          "tokens_per_second": 26,
+          "ollama_rss_peak_bytes": 4080218931
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "smaller-q4",
+        "model": "qwen2.5:1.5b",
+        "context": 2048,
+        "template": "concise",
+        "quantization": "Q4_K_M",
+        "parameters": "1.5B"
+      },
+      "status": "complete",
+      "metadata": {
+        "source": "synthetic fixture; not /api/show or /api/tags",
+        "disk_bytes": 1073741824
+      },
+      "samples": [
+        {
+          "source": "synthetic fixture",
+          "question_id": "arithmetic",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: Compute 6 * 7.",
+          "expected": 42,
+          "response": "{\"answer\": 42}",
+          "correct": true,
+          "ttft_seconds": 0.17,
+          "tokens_per_second": 58,
+          "ollama_rss_peak_bytes": 1610612736
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "inventory",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: A shop has 30 books, sells 18 and receives 5. How many books remain?",
+          "expected": 17,
+          "response": "{\"answer\": 17}",
+          "correct": true,
+          "ttft_seconds": 0.171,
+          "tokens_per_second": 58,
+          "ollama_rss_peak_bytes": 1610612736
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "percentage",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: What is 25 percent of 60?",
+          "expected": 15,
+          "response": "{\"answer\": 15}",
+          "correct": true,
+          "ttft_seconds": 0.172,
+          "tokens_per_second": 58,
+          "ollama_rss_peak_bytes": 1610612736
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "equation",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: Solve for x: 3*x + 5 = 29.",
+          "expected": 8,
+          "response": "{\"answer\": 8}",
+          "correct": true,
+          "ttft_seconds": 0.173,
+          "tokens_per_second": 58,
+          "ollama_rss_peak_bytes": 1610612736
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "perimeter",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: A rectangle has sides 7 and 5. What is its perimeter?",
+          "expected": 24,
+          "response": "{\"answer\": 24}",
+          "correct": true,
+          "ttft_seconds": 0.174,
+          "tokens_per_second": 58,
+          "ollama_rss_peak_bytes": 1610612736
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "sequence",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: What is the next integer: 1, 1, 2, 3, 5, 8, 13, ...?",
+          "expected": 21,
+          "response": "{\"answer\": 21}",
+          "correct": true,
+          "ttft_seconds": 0.175,
+          "tokens_per_second": 58,
+          "ollama_rss_peak_bytes": 1610612736
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "median",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: Find the median of these numbers: 2, 17, 9, 4, 12.",
+          "expected": 9,
+          "response": "{\"answer\": 9}",
+          "correct": true,
+          "ttft_seconds": 0.176,
+          "tokens_per_second": 58,
+          "ollama_rss_peak_bytes": 1610612736
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "logic",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: A box has 4 red and 5 blue balls. Without looking, what is the minimum number to draw to guarantee at least one blue ball? No replacement.",
+          "expected": 5,
+          "response": "{\"answer\": 6}",
+          "correct": false,
+          "ttft_seconds": 0.177,
+          "tokens_per_second": 58,
+          "ollama_rss_peak_bytes": 1610612736
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "time",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: A train leaves at 09:35 and arrives at 09:49 on the same day. How many minutes did it travel?",
+          "expected": 14,
+          "response": "{\"answer\": 14}",
+          "correct": true,
+          "ttft_seconds": 0.178,
+          "tokens_per_second": 58,
+          "ollama_rss_peak_bytes": 1610612736
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "remainder",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: What is the remainder when 38 is divided by 7?",
+          "expected": 3,
+          "response": "{\"answer\": 3}",
+          "correct": true,
+          "ttft_seconds": 0.179,
+          "tokens_per_second": 58,
+          "ollama_rss_peak_bytes": 1610612736
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "context-512",
+        "model": "qwen2.5:3b",
+        "context": 512,
+        "template": "concise",
+        "quantization": "Q4_K_M",
+        "parameters": "3.1B"
+      },
+      "status": "complete",
+      "metadata": {
+        "source": "synthetic fixture; not /api/show or /api/tags",
+        "disk_bytes": 1932735283
+      },
+      "samples": [
+        {
+          "source": "synthetic fixture",
+          "question_id": "arithmetic",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: Compute 6 * 7.",
+          "expected": 42,
+          "response": "{\"answer\": 42}",
+          "correct": true,
+          "ttft_seconds": 0.25,
+          "tokens_per_second": 37,
+          "ollama_rss_peak_bytes": 2254857830
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "inventory",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: A shop has 30 books, sells 18 and receives 5. How many books remain?",
+          "expected": 17,
+          "response": "{\"answer\": 17}",
+          "correct": true,
+          "ttft_seconds": 0.251,
+          "tokens_per_second": 37,
+          "ollama_rss_peak_bytes": 2254857830
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "percentage",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: What is 25 percent of 60?",
+          "expected": 15,
+          "response": "{\"answer\": 15}",
+          "correct": true,
+          "ttft_seconds": 0.252,
+          "tokens_per_second": 37,
+          "ollama_rss_peak_bytes": 2254857830
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "equation",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: Solve for x: 3*x + 5 = 29.",
+          "expected": 8,
+          "response": "{\"answer\": 8}",
+          "correct": true,
+          "ttft_seconds": 0.253,
+          "tokens_per_second": 37,
+          "ollama_rss_peak_bytes": 2254857830
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "perimeter",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: A rectangle has sides 7 and 5. What is its perimeter?",
+          "expected": 24,
+          "response": "{\"answer\": 24}",
+          "correct": true,
+          "ttft_seconds": 0.254,
+          "tokens_per_second": 37,
+          "ollama_rss_peak_bytes": 2254857830
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "sequence",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: What is the next integer: 1, 1, 2, 3, 5, 8, 13, ...?",
+          "expected": 21,
+          "response": "{\"answer\": 21}",
+          "correct": true,
+          "ttft_seconds": 0.255,
+          "tokens_per_second": 37,
+          "ollama_rss_peak_bytes": 2254857830
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "median",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: Find the median of these numbers: 2, 17, 9, 4, 12.",
+          "expected": 9,
+          "response": "{\"answer\": 9}",
+          "correct": true,
+          "ttft_seconds": 0.256,
+          "tokens_per_second": 37,
+          "ollama_rss_peak_bytes": 2254857830
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "logic",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: A box has 4 red and 5 blue balls. Without looking, what is the minimum number to draw to guarantee at least one blue ball? No replacement.",
+          "expected": 5,
+          "response": "{\"answer\": 6}",
+          "correct": false,
+          "ttft_seconds": 0.257,
+          "tokens_per_second": 37,
+          "ollama_rss_peak_bytes": 2254857830
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "time",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: A train leaves at 09:35 and arrives at 09:49 on the same day. How many minutes did it travel?",
+          "expected": 14,
+          "response": "{\"answer\": 14}",
+          "correct": true,
+          "ttft_seconds": 0.258,
+          "tokens_per_second": 37,
+          "ollama_rss_peak_bytes": 2254857830
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "remainder",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: What is the remainder when 38 is divided by 7?",
+          "expected": 3,
+          "response": "{\"answer\": 3}",
+          "correct": true,
+          "ttft_seconds": 0.259,
+          "tokens_per_second": 37,
+          "ollama_rss_peak_bytes": 2254857830
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "context-8192",
+        "model": "qwen2.5:3b",
+        "context": 8192,
+        "template": "concise",
+        "quantization": "Q4_K_M",
+        "parameters": "3.1B"
+      },
+      "status": "complete",
+      "metadata": {
+        "source": "synthetic fixture; not /api/show or /api/tags",
+        "disk_bytes": 1932735283
+      },
+      "samples": [
+        {
+          "source": "synthetic fixture",
+          "question_id": "arithmetic",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: Compute 6 * 7.",
+          "expected": 42,
+          "response": "{\"answer\": 42}",
+          "correct": true,
+          "ttft_seconds": 0.43,
+          "tokens_per_second": 33,
+          "ollama_rss_peak_bytes": 3435973836
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "inventory",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: A shop has 30 books, sells 18 and receives 5. How many books remain?",
+          "expected": 17,
+          "response": "{\"answer\": 17}",
+          "correct": true,
+          "ttft_seconds": 0.431,
+          "tokens_per_second": 33,
+          "ollama_rss_peak_bytes": 3435973836
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "percentage",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: What is 25 percent of 60?",
+          "expected": 15,
+          "response": "{\"answer\": 15}",
+          "correct": true,
+          "ttft_seconds": 0.432,
+          "tokens_per_second": 33,
+          "ollama_rss_peak_bytes": 3435973836
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "equation",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: Solve for x: 3*x + 5 = 29.",
+          "expected": 8,
+          "response": "{\"answer\": 8}",
+          "correct": true,
+          "ttft_seconds": 0.433,
+          "tokens_per_second": 33,
+          "ollama_rss_peak_bytes": 3435973836
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "perimeter",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: A rectangle has sides 7 and 5. What is its perimeter?",
+          "expected": 24,
+          "response": "{\"answer\": 24}",
+          "correct": true,
+          "ttft_seconds": 0.434,
+          "tokens_per_second": 33,
+          "ollama_rss_peak_bytes": 3435973836
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "sequence",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: What is the next integer: 1, 1, 2, 3, 5, 8, 13, ...?",
+          "expected": 21,
+          "response": "{\"answer\": 21}",
+          "correct": true,
+          "ttft_seconds": 0.435,
+          "tokens_per_second": 33,
+          "ollama_rss_peak_bytes": 3435973836
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "median",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: Find the median of these numbers: 2, 17, 9, 4, 12.",
+          "expected": 9,
+          "response": "{\"answer\": 9}",
+          "correct": true,
+          "ttft_seconds": 0.436,
+          "tokens_per_second": 33,
+          "ollama_rss_peak_bytes": 3435973836
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "logic",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: A box has 4 red and 5 blue balls. Without looking, what is the minimum number to draw to guarantee at least one blue ball? No replacement.",
+          "expected": 5,
+          "response": "{\"answer\": 5}",
+          "correct": true,
+          "ttft_seconds": 0.437,
+          "tokens_per_second": 33,
+          "ollama_rss_peak_bytes": 3435973836
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "time",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: A train leaves at 09:35 and arrives at 09:49 on the same day. How many minutes did it travel?",
+          "expected": 14,
+          "response": "{\"answer\": 14}",
+          "correct": true,
+          "ttft_seconds": 0.438,
+          "tokens_per_second": 33,
+          "ollama_rss_peak_bytes": 3435973836
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "remainder",
+          "prompt": "Return only a JSON object with one integer field \"answer\".\nQuestion: What is the remainder when 38 is divided by 7?",
+          "expected": 3,
+          "response": "{\"answer\": 3}",
+          "correct": true,
+          "ttft_seconds": 0.439,
+          "tokens_per_second": 33,
+          "ollama_rss_peak_bytes": 3435973836
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "prompt-deliberate",
+        "model": "qwen2.5:3b",
+        "context": 2048,
+        "template": "deliberate",
+        "quantization": "Q4_K_M",
+        "parameters": "3.1B"
+      },
+      "status": "complete",
+      "metadata": {
+        "source": "synthetic fixture; not /api/show or /api/tags",
+        "disk_bytes": 1932735283
+      },
+      "samples": [
+        {
+          "source": "synthetic fixture",
+          "question_id": "arithmetic",
+          "prompt": "Solve the problem carefully. Check your arithmetic and logical assumptions silently. Do not output reasoning. Return only a JSON object with one integer field \"answer\".\nProblem: Compute 6 * 7.",
+          "expected": 42,
+          "response": "{\"answer\": 42}",
+          "correct": true,
+          "ttft_seconds": 0.37,
+          "tokens_per_second": 34,
+          "ollama_rss_peak_bytes": 2576980377
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "inventory",
+          "prompt": "Solve the problem carefully. Check your arithmetic and logical assumptions silently. Do not output reasoning. Return only a JSON object with one integer field \"answer\".\nProblem: A shop has 30 books, sells 18 and receives 5. How many books remain?",
+          "expected": 17,
+          "response": "{\"answer\": 17}",
+          "correct": true,
+          "ttft_seconds": 0.371,
+          "tokens_per_second": 34,
+          "ollama_rss_peak_bytes": 2576980377
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "percentage",
+          "prompt": "Solve the problem carefully. Check your arithmetic and logical assumptions silently. Do not output reasoning. Return only a JSON object with one integer field \"answer\".\nProblem: What is 25 percent of 60?",
+          "expected": 15,
+          "response": "{\"answer\": 15}",
+          "correct": true,
+          "ttft_seconds": 0.372,
+          "tokens_per_second": 34,
+          "ollama_rss_peak_bytes": 2576980377
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "equation",
+          "prompt": "Solve the problem carefully. Check your arithmetic and logical assumptions silently. Do not output reasoning. Return only a JSON object with one integer field \"answer\".\nProblem: Solve for x: 3*x + 5 = 29.",
+          "expected": 8,
+          "response": "{\"answer\": 8}",
+          "correct": true,
+          "ttft_seconds": 0.373,
+          "tokens_per_second": 34,
+          "ollama_rss_peak_bytes": 2576980377
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "perimeter",
+          "prompt": "Solve the problem carefully. Check your arithmetic and logical assumptions silently. Do not output reasoning. Return only a JSON object with one integer field \"answer\".\nProblem: A rectangle has sides 7 and 5. What is its perimeter?",
+          "expected": 24,
+          "response": "{\"answer\": 24}",
+          "correct": true,
+          "ttft_seconds": 0.374,
+          "tokens_per_second": 34,
+          "ollama_rss_peak_bytes": 2576980377
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "sequence",
+          "prompt": "Solve the problem carefully. Check your arithmetic and logical assumptions silently. Do not output reasoning. Return only a JSON object with one integer field \"answer\".\nProblem: What is the next integer: 1, 1, 2, 3, 5, 8, 13, ...?",
+          "expected": 21,
+          "response": "{\"answer\": 21}",
+          "correct": true,
+          "ttft_seconds": 0.375,
+          "tokens_per_second": 34,
+          "ollama_rss_peak_bytes": 2576980377
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "median",
+          "prompt": "Solve the problem carefully. Check your arithmetic and logical assumptions silently. Do not output reasoning. Return only a JSON object with one integer field \"answer\".\nProblem: Find the median of these numbers: 2, 17, 9, 4, 12.",
+          "expected": 9,
+          "response": "{\"answer\": 9}",
+          "correct": true,
+          "ttft_seconds": 0.376,
+          "tokens_per_second": 34,
+          "ollama_rss_peak_bytes": 2576980377
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "logic",
+          "prompt": "Solve the problem carefully. Check your arithmetic and logical assumptions silently. Do not output reasoning. Return only a JSON object with one integer field \"answer\".\nProblem: A box has 4 red and 5 blue balls. Without looking, what is the minimum number to draw to guarantee at least one blue ball? No replacement.",
+          "expected": 5,
+          "response": "{\"answer\": 5}",
+          "correct": true,
+          "ttft_seconds": 0.377,
+          "tokens_per_second": 34,
+          "ollama_rss_peak_bytes": 2576980377
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "time",
+          "prompt": "Solve the problem carefully. Check your arithmetic and logical assumptions silently. Do not output reasoning. Return only a JSON object with one integer field \"answer\".\nProblem: A train leaves at 09:35 and arrives at 09:49 on the same day. How many minutes did it travel?",
+          "expected": 14,
+          "response": "{\"answer\": 14}",
+          "correct": true,
+          "ttft_seconds": 0.378,
+          "tokens_per_second": 34,
+          "ollama_rss_peak_bytes": 2576980377
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "remainder",
+          "prompt": "Solve the problem carefully. Check your arithmetic and logical assumptions silently. Do not output reasoning. Return only a JSON object with one integer field \"answer\".\nProblem: What is the remainder when 38 is divided by 7?",
+          "expected": 3,
+          "response": "{\"answer\": 3}",
+          "correct": true,
+          "ttft_seconds": 0.379,
+          "tokens_per_second": 34,
+          "ollama_rss_peak_bytes": 2576980377
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "prompt-fewshot",
+        "model": "qwen2.5:3b",
+        "context": 2048,
+        "template": "fewshot",
+        "quantization": "Q4_K_M",
+        "parameters": "3.1B"
+      },
+      "status": "complete",
+      "metadata": {
+        "source": "synthetic fixture; not /api/show or /api/tags",
+        "disk_bytes": 1932735283
+      },
+      "samples": [
+        {
+          "source": "synthetic fixture",
+          "question_id": "arithmetic",
+          "prompt": "Return only JSON with integer field \"answer\".\nExample: What is 2 + 3? -> {\"answer\":5}\nExample: What is 10 - 6? -> {\"answer\":4}\nQuestion: Compute 6 * 7.",
+          "expected": 42,
+          "response": "{\"answer\": 42}",
+          "correct": true,
+          "ttft_seconds": 0.29,
+          "tokens_per_second": 36,
+          "ollama_rss_peak_bytes": 2576980377
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "inventory",
+          "prompt": "Return only JSON with integer field \"answer\".\nExample: What is 2 + 3? -> {\"answer\":5}\nExample: What is 10 - 6? -> {\"answer\":4}\nQuestion: A shop has 30 books, sells 18 and receives 5. How many books remain?",
+          "expected": 17,
+          "response": "{\"answer\": 17}",
+          "correct": true,
+          "ttft_seconds": 0.291,
+          "tokens_per_second": 36,
+          "ollama_rss_peak_bytes": 2576980377
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "percentage",
+          "prompt": "Return only JSON with integer field \"answer\".\nExample: What is 2 + 3? -> {\"answer\":5}\nExample: What is 10 - 6? -> {\"answer\":4}\nQuestion: What is 25 percent of 60?",
+          "expected": 15,
+          "response": "{\"answer\": 15}",
+          "correct": true,
+          "ttft_seconds": 0.292,
+          "tokens_per_second": 36,
+          "ollama_rss_peak_bytes": 2576980377
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "equation",
+          "prompt": "Return only JSON with integer field \"answer\".\nExample: What is 2 + 3? -> {\"answer\":5}\nExample: What is 10 - 6? -> {\"answer\":4}\nQuestion: Solve for x: 3*x + 5 = 29.",
+          "expected": 8,
+          "response": "{\"answer\": 8}",
+          "correct": true,
+          "ttft_seconds": 0.293,
+          "tokens_per_second": 36,
+          "ollama_rss_peak_bytes": 2576980377
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "perimeter",
+          "prompt": "Return only JSON with integer field \"answer\".\nExample: What is 2 + 3? -> {\"answer\":5}\nExample: What is 10 - 6? -> {\"answer\":4}\nQuestion: A rectangle has sides 7 and 5. What is its perimeter?",
+          "expected": 24,
+          "response": "{\"answer\": 24}",
+          "correct": true,
+          "ttft_seconds": 0.294,
+          "tokens_per_second": 36,
+          "ollama_rss_peak_bytes": 2576980377
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "sequence",
+          "prompt": "Return only JSON with integer field \"answer\".\nExample: What is 2 + 3? -> {\"answer\":5}\nExample: What is 10 - 6? -> {\"answer\":4}\nQuestion: What is the next integer: 1, 1, 2, 3, 5, 8, 13, ...?",
+          "expected": 21,
+          "response": "{\"answer\": 21}",
+          "correct": true,
+          "ttft_seconds": 0.295,
+          "tokens_per_second": 36,
+          "ollama_rss_peak_bytes": 2576980377
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "median",
+          "prompt": "Return only JSON with integer field \"answer\".\nExample: What is 2 + 3? -> {\"answer\":5}\nExample: What is 10 - 6? -> {\"answer\":4}\nQuestion: Find the median of these numbers: 2, 17, 9, 4, 12.",
+          "expected": 9,
+          "response": "{\"answer\": 9}",
+          "correct": true,
+          "ttft_seconds": 0.296,
+          "tokens_per_second": 36,
+          "ollama_rss_peak_bytes": 2576980377
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "logic",
+          "prompt": "Return only JSON with integer field \"answer\".\nExample: What is 2 + 3? -> {\"answer\":5}\nExample: What is 10 - 6? -> {\"answer\":4}\nQuestion: A box has 4 red and 5 blue balls. Without looking, what is the minimum number to draw to guarantee at least one blue ball? No replacement.",
+          "expected": 5,
+          "response": "{\"answer\": 5}",
+          "correct": true,
+          "ttft_seconds": 0.297,
+          "tokens_per_second": 36,
+          "ollama_rss_peak_bytes": 2576980377
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "time",
+          "prompt": "Return only JSON with integer field \"answer\".\nExample: What is 2 + 3? -> {\"answer\":5}\nExample: What is 10 - 6? -> {\"answer\":4}\nQuestion: A train leaves at 09:35 and arrives at 09:49 on the same day. How many minutes did it travel?",
+          "expected": 14,
+          "response": "{\"answer\": 14}",
+          "correct": true,
+          "ttft_seconds": 0.298,
+          "tokens_per_second": 36,
+          "ollama_rss_peak_bytes": 2576980377
+        },
+        {
+          "source": "synthetic fixture",
+          "question_id": "remainder",
+          "prompt": "Return only JSON with integer field \"answer\".\nExample: What is 2 + 3? -> {\"answer\":5}\nExample: What is 10 - 6? -> {\"answer\":4}\nQuestion: What is the remainder when 38 is divided by 7?",
+          "expected": 3,
+          "response": "{\"answer\": 3}",
+          "correct": true,
+          "ttft_seconds": 0.299,
+          "tokens_per_second": 36,
+          "ollama_rss_peak_bytes": 2576980377
+        }
+      ]
+    }
+  ],
+  "chosen_config": {
+    "name": "prompt-fewshot",
+    "model": "qwen2.5:3b",
+    "context": 2048,
+    "template": "fewshot",
+    "quantization": "Q4_K_M",
+    "parameters": "3.1B"
+  }
+}
