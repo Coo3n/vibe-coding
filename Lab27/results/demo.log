@@ -1,0 +1,54 @@
+DAY 27 | REAL CLI / SIMULATED OLLAMA
+This is deterministic failure injection, NOT real model inference.
+Video is a replay of this saved execution transcript.
+
+$ successful NDJSON streaming
+[stderr] [loading] model=qwen2.5:1.5b; Ctrl-C cancels
+[stderr] [streaming]
+[stderr] [done] 0.03s
+[stdout] Hello world
+exit=0
+$ mid-stream OOM (SIMULATED)
+[stderr] [loading] model=qwen2.5:1.5b; Ctrl-C cancels
+[stderr] [streaming]
+[stderr]
+[stderr] [failed] Ollama: runner out of memory (SIMULATED)
+[stdout] Partial output.
+exit=1
+$ truncated stream (SIMULATED)
+[stderr] [loading] model=qwen2.5:1.5b; Ctrl-C cancels
+[stderr] [streaming]
+[stderr]
+[stderr] [failed] Truncated stream: missing final done:true (partial output is incomplete).
+[stdout] Incomplete.
+exit=1
+$ missing model (SIMULATED)
+[stderr] [loading] model=qwen2.5:1.5b; Ctrl-C cancels
+[stderr]
+[stderr] [failed] Ollama: model not found (SIMULATED)
+exit=1
+$ stalled server + timeout (SIMULATED)
+[stderr] [loading] model=qwen2.5:1.5b; Ctrl-C cancels
+[stderr] [loading 0.5s]
+[stderr]
+[stderr] [failed] Timeout waiting for Ollama; partial output is incomplete.
+exit=1
+verified: server observed upstream connection close
+$ first request remains streaming
+[stdout] Hello
+$ second concurrent process: reject, do not queue
+[stderr] [rejected] busy: another Lab27 request owns this endpoint; retry after it finishes.
+exit=2
+$ send SIGINT (equivalent to Ctrl-C) to first process
+[stderr] [loading] model=qwen2.5:1.5b; Ctrl-C cancels
+[stderr] [streaming]
+[stderr]
+[stderr] [cancelled] upstream closed; partial output is incomplete.
+exit=130
+verified: server observed upstream connection close
+$ request after cancellation: admission recovered
+[stderr] [loading] model=qwen2.5:1.5b; Ctrl-C cancels
+[stderr] [streaming]
+[stderr] [done] 0.01s
+[stdout] Admission recovered.
+exit=0
