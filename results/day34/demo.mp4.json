@@ -1,0 +1,76 @@
+{
+  "day": 34,
+  "url": "http://localhost:8131",
+  "packagePath": "/Users/hlamov.ilya/.npm/_npx/9833c18b2d85bc59/node_modules/playwright/index.js",
+  "chromePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "ffmpeg": "ffmpeg",
+  "ffprobe": "ffprobe",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "capture": "Continuous real-time CDP screencast → H.264, 25fps; no time edits",
+  "mobile": false,
+  "native": false,
+  "requestedDuration": 46,
+  "actions": [
+    {
+      "at": 1,
+      "type": "click",
+      "selector": "[data-view='load']",
+      "caption": "Нагрузочная проверка",
+      "elapsed": 2.01,
+      "status": "performed"
+    },
+    {
+      "at": 13,
+      "type": "click",
+      "selector": "#run-load",
+      "caption": "Запуск проверки",
+      "elapsed": 13.81,
+      "status": "performed"
+    },
+    {
+      "at": 27,
+      "type": "click",
+      "selector": "[data-view='monitor']",
+      "caption": "Наблюдение после проверки",
+      "elapsed": 27.84,
+      "status": "performed"
+    },
+    {
+      "at": 31,
+      "type": "click",
+      "selector": "#observe",
+      "caption": "Обновляем состояние",
+      "elapsed": 31.82,
+      "status": "performed"
+    },
+    {
+      "at": 37,
+      "type": "click",
+      "selector": "[data-view='load']",
+      "caption": "Результаты нагрузочной проверки",
+      "elapsed": 37.86,
+      "status": "performed"
+    }
+  ],
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1440,
+        "height": 900,
+        "side_data_list": [
+          {}
+        ]
+      }
+    ],
+    "format": {
+      "duration": "46.000000"
+    }
+  },
+  "status": "recorded"
+}
