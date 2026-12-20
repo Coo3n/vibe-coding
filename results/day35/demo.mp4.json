@@ -1,0 +1,76 @@
+{
+  "day": 35,
+  "url": "http://localhost:8131",
+  "packagePath": "/Users/hlamov.ilya/.npm/_npx/9833c18b2d85bc59/node_modules/playwright/index.js",
+  "chromePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "ffmpeg": "ffmpeg",
+  "ffprobe": "ffprobe",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "capture": "Continuous real-time CDP screencast → H.264, 25fps; no time edits",
+  "mobile": false,
+  "native": false,
+  "requestedDuration": 46,
+  "actions": [
+    {
+      "at": 1,
+      "type": "click",
+      "selector": "[data-view='scenarios']",
+      "caption": "Повторяемые сценарии",
+      "elapsed": 2.15,
+      "status": "performed"
+    },
+    {
+      "at": 8,
+      "type": "click",
+      "selector": "#run-replay",
+      "caption": "Запуск сценария · команда по умолчанию",
+      "elapsed": 8.83,
+      "status": "performed"
+    },
+    {
+      "at": 23,
+      "type": "click",
+      "selector": "[data-view='monitor']",
+      "caption": "Проверяем результат",
+      "elapsed": 23.83,
+      "status": "performed"
+    },
+    {
+      "at": 27,
+      "type": "click",
+      "selector": "#observe",
+      "caption": "Наблюдение после сценария",
+      "elapsed": 27.82,
+      "status": "performed"
+    },
+    {
+      "at": 34,
+      "type": "click",
+      "selector": "[data-view='scenarios']",
+      "caption": "Итоги выполнения сценария",
+      "elapsed": 34.84,
+      "status": "performed"
+    }
+  ],
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1440,
+        "height": 900,
+        "side_data_list": [
+          {}
+        ]
+      }
+    ],
+    "format": {
+      "duration": "46.000000"
+    }
+  },
+  "status": "recorded"
+}
