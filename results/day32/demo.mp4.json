@@ -1,0 +1,108 @@
+{
+  "day": 32,
+  "url": "http://localhost:8131",
+  "packagePath": "/Users/hlamov.ilya/.npm/_npx/9833c18b2d85bc59/node_modules/playwright/index.js",
+  "chromePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "ffmpeg": "ffmpeg",
+  "ffprobe": "ffprobe",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "capture": "Continuous real-time CDP screencast → H.264, 25fps; no time edits",
+  "mobile": false,
+  "native": false,
+  "requestedDuration": 46,
+  "actions": [
+    {
+      "at": 1,
+      "type": "click",
+      "selector": "[data-view='spaces']",
+      "caption": "Переговорные · web",
+      "elapsed": 2.19,
+      "status": "performed"
+    },
+    {
+      "at": 5,
+      "type": "click",
+      "selector": "[data-view='assistant']",
+      "caption": "Ассистент · поиск переговорной",
+      "elapsed": 5.75,
+      "status": "performed"
+    },
+    {
+      "at": 7,
+      "type": "type",
+      "selector": "#chat-input",
+      "text": "Найди переговорную на 6 человек завтра в 15:00",
+      "elapsed": 10.11,
+      "status": "performed"
+    },
+    {
+      "at": 11,
+      "type": "click",
+      "selector": "#chat-submit",
+      "caption": "Подбираем переговорную · 6 человек",
+      "elapsed": 11.77,
+      "status": "performed"
+    },
+    {
+      "at": 17,
+      "type": "type",
+      "selector": "#chat-input",
+      "text": "Забронируй переговорную на 6 человек завтра в 15:00",
+      "elapsed": 20.27,
+      "status": "performed"
+    },
+    {
+      "at": 22,
+      "type": "click",
+      "selector": "#chat-submit",
+      "caption": "Бронирование · проверяем детали",
+      "elapsed": 22.77,
+      "status": "performed"
+    },
+    {
+      "at": 28,
+      "type": "click",
+      "selector": "#confirm-action",
+      "caption": "Подтверждаем бронирование переговорной",
+      "elapsed": 28.85,
+      "status": "performed"
+    },
+    {
+      "at": 34,
+      "type": "click",
+      "selector": "[data-view='spaces']",
+      "caption": "Переговорные · результат бронирования",
+      "elapsed": 34.85,
+      "status": "performed"
+    },
+    {
+      "at": 39,
+      "type": "click",
+      "selector": "[data-view='monitor']",
+      "caption": "Мониторинг · web-интерфейс",
+      "elapsed": 39.75,
+      "status": "performed"
+    }
+  ],
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1440,
+        "height": 900,
+        "side_data_list": [
+          {}
+        ]
+      }
+    ],
+    "format": {
+      "duration": "46.000000"
+    }
+  },
+  "status": "recorded"
+}
