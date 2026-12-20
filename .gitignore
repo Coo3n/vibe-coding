@@ -1,0 +1,10 @@
+.env
+*.env
+!*.env.example
+node_modules/
+.DS_Store
+.taste-skill/
+.playwright-mcp/
+apps/mobile/build/
+results/checks/
+*.tmp

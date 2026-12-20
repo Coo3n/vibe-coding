@@ -1,0 +1,63 @@
+name: Mayak checks and delivery
+on:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Deploy tested checkout to configured VPS
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: mayak-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm test
+      - name: Validate deployment configuration
+        run: MAYAK_ENV_FILE=./mayak.env.example docker compose --env-file infra/mayak.env.example -f infra/compose.yml config --quiet
+  simulator:
+    needs: test
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/build-mobile.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mayak-ios-simulator-arm64
+          path: results/mobile-simulator.zip
+  deploy:
+    needs: [test, simulator]
+    if: (github.event_name == 'workflow_dispatch' && inputs.deploy) || (github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.ENABLE_AUTO_DEPLOY == 'true')
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure pinned SSH identity
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+          test -s ~/.ssh/known_hosts
+      - name: Transfer tested source (no server secrets)
+        run: |
+          tar --exclude=.git --exclude=node_modules --exclude=results --exclude=apps/mobile/build --exclude='.env' --exclude='*.env' -czf /tmp/mayak-source.tgz .
+          scp -o StrictHostKeyChecking=yes /tmp/mayak-source.tgz "$DEPLOY_USER@$DEPLOY_HOST:/tmp/mayak-source.tgz"
+      - name: Rebuild and restart
+        run: |
+          ssh -o StrictHostKeyChecking=yes "$DEPLOY_USER@$DEPLOY_HOST" 'set -eu; mkdir -p /opt/mayak; tar -xzf /tmp/mayak-source.tgz -C /opt/mayak; cd /opt/mayak; docker compose --env-file /etc/mayak.env -f infra/compose.yml --profile tls up -d --build --wait; curl --fail http://127.0.0.1:8131/api/health'

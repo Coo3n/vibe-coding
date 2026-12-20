@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c3c">
+  <title>Маяк — пространство для команды</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#spaces"><img src="/mark.svg" alt="" width="34" height="40"><span>маяк</span></a>
+    <div class="workspace"><span class="workspace-symbol">С</span><div><strong>Студия Север</strong><small>Рабочее пространство</small></div></div>
+    <nav aria-label="Основная навигация">
+      <a href="#spaces" data-view="spaces"><span data-icon="grid"></span>Пространства</a>
+      <a href="#assistant" data-view="assistant"><span data-icon="spark"></span>AI-помощник</a>
+      <a href="#monitor" data-view="monitor"><span data-icon="chart"></span>Наблюдение</a>
+      <a href="#load" data-view="load"><span data-icon="bolt"></span>Нагрузка и бюджет</a>
+      <a href="#scenarios" data-view="scenarios"><span data-icon="layers"></span>План команды</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="connection"><i></i><div>Локальный демостенд<small>Демо-провайдер AI</small></div></div>
+      <div class="profile"><span class="avatar">ИЛ</span><div><strong>Илья</strong><small>Администратор студии</small></div></div>
+    </div>
+  </aside>
+  <main>
+    <div class="topline"><span>Студия Север <span class="slash">/</span> <span id="breadcrumb">Пространства</span></span><span class="demo-label">Демо-данные</span><span class="today">20 декабря, воскресенье</span></div>
+    <header class="page-header"><div><h1 id="page-title">Бронирование переговорных</h1><p id="page-subtitle">Выберите комнату или попросите помощника подобрать подходящую.</p></div><button class="button primary" id="ask-top" aria-label="Найти с помощником"><span class="button-label">Найти с помощником</span> <span aria-hidden="true">↗</span></button></header>
+    <div id="notice" role="status" hidden></div>
+    <section id="view-spaces" class="view">
+      <div class="space-toolbar"><div class="segmented" aria-label="Вид пространств"><button class="selected" id="show-plan">План этажа</button><button id="show-list">Список</button></div><span class="quiet">Северная набережная, 12 <span class="slash">/</span> 3 этаж</span><span class="availability"><i></i><span id="available-count">Загружаем пространства</span></span></div>
+      <div class="booking-layout">
+        <div class="floor-panel">
+          <div class="floor-heading"><div><h2>План переговорных</h2><p>Нажмите на комнату, чтобы посмотреть условия.</p></div><span class="north">N ↑</span></div>
+          <div class="floorplan" id="floorplan" aria-label="План этажа"></div>
+          <div class="floor-legend"><span><i class="swatch free"></i>Свободно</span><span><i class="swatch selected"></i>Выбрано</span><span><i class="swatch busy"></i>Занято</span><span class="quiet">План демо-студии</span></div>
+        </div>
+        <aside class="room-detail" id="room-detail" aria-live="polite"></aside>
+      </div>
+      <div class="rooms-heading"><h2>Пространства студии</h2><span id="room-count" class="quiet"></span></div>
+      <div class="room-list" id="room-list"></div>
+    </section>
+    <section id="view-assistant" class="view" hidden>
+      <div class="assistant-layout">
+        <div class="chat-panel"><div class="chat-top"><span class="assistant-mark" data-icon="spark"></span><div><h2>Помощник Маяка</h2><p>Находит, проверяет и предлагает. Подтверждаете вы.</p></div><span class="status-text">Демо</span></div>
+          <div id="messages" class="messages" aria-live="polite"><div class="message assistant"><span class="message-avatar">м</span><div class="bubble"><strong>Помогу подобрать переговорную.</strong><p>Напишите число участников, день и время встречи. Бронь будет создана только после подтверждения.</p></div></div></div>
+          <div class="suggestions"><button data-prompt="Найди переговорную на 6 человек завтра в 14:00">Встреча на 6 человек</button><button data-prompt="Какие правила отмены бронирования?">Правила отмены</button><button data-prompt="Забронируй переговорную">Помоги с бронью</button></div>
+          <form id="chat-form" class="composer"><label class="sr-only" for="chat-input">Сообщение помощнику</label><textarea id="chat-input" placeholder="Например: переговорная на 6 человек завтра в 14:00" rows="2" required maxlength="2000"></textarea><div><span>Изменения — только после подтверждения</span><button type="submit" id="chat-submit" class="send-button" aria-label="Отправить сообщение">↑</button></div></form>
+        </div>
+        <aside class="context-panel"><h2>Помощник в контексте</h2><p>Работает с данными вашей студии, а не угадывает.</p><div class="context-item"><span data-icon="grid"></span><div><strong>Каталог пространств</strong><small>Вместимость, оснащение, стоимость</small></div></div><div class="context-item"><span data-icon="clock"></span><div><strong>Доступность</strong><small>Проверка перед бронированием</small></div></div><div class="context-item"><span data-icon="book"></span><div><strong>База знаний</strong><small>Правила студии с цитатами</small></div></div><div class="safe-note"><span data-icon="shield"></span><strong>Вы управляете решением</strong><p>Помощник не создаст бронь без вашего явного согласия.</p></div><h3>Последние бронирования</h3><div id="bookings" class="booking-empty">Пока нет подтверждённых броней.</div></aside>
+      </div>
+    </section>
+    <section id="view-monitor" class="view" hidden>
+      <div class="metrics-strip" id="metrics-strip"></div>
+      <div class="monitor-layout"><div class="panel"><div class="panel-header"><h2>Запросы к помощнику</h2><button class="button" id="refresh-metrics">Обновить</button></div><p class="quiet">Текущий процесс · только выполненные запросы</p><div id="trace-chart" class="trace-chart"></div><div class="table-wrap"><table><thead><tr><th>Запрос</th><th>Модель</th><th class="num">Токены</th><th class="num">Время</th><th>Результат</th></tr></thead><tbody id="trace-rows"></tbody></table></div></div><aside class="panel observer-panel"><span class="assistant-mark" data-icon="spark"></span><h2>Агент-наблюдатель</h2><p>Читает API метрик и объясняет, что происходит с сервисом.</p><button class="button primary" id="observe">Что происходит сейчас?</button><div id="observer-answer" aria-live="polite" class="observer-answer">Запросите сводку по реальным событиям этого демостенда.</div><div class="quiet observer-foot">Источник: /api/metrics<br>Стоимость демо-провайдера — $0.</div></aside></div>
+    </section>
+    <section id="view-load" class="view" hidden>
+      <div class="load-intro"><div><h2>Спокойствие под нагрузкой</h2><p>Один сценарий, два режима: без оптимизации и с кэшем, очередью и лимитами.</p></div><button class="button primary" id="run-load">Запустить сравнение <span aria-hidden="true">↗</span></button></div>
+      <div class="load-comparison"><div class="panel"><span class="comparison-label">До оптимизации</span><h2>Каждый повтор — новый вызов</h2><div class="big-number" id="before-calls">— <small>вызовов модели</small></div><div class="load-bars" id="before-bars"></div><p class="quiet" id="before-note">Запустите ограниченный демо-прогон.</p></div><div class="panel"><span class="comparison-label">После оптимизации</span><h2>Повторы возвращаются из кэша</h2><div class="big-number" id="after-calls">— <small>вызовов модели</small></div><div class="load-bars" id="after-bars"></div><p class="quiet" id="after-note">Данные появятся после выполнения запросов.</p></div></div>
+      <div class="limits-panel"><div><h3>Дневной бюджет</h3><p>При исчерпании — понятное сообщение, без скрытых расходов.</p></div><div><h3>Очередь и таймаут</h3><p>Ограниченная конкуренция. Зависший запрос не блокирует сервис.</p></div><div><h3>Повтор при сбое</h3><p>Ограниченное число попыток, без бесконечной генерации.</p></div></div>
+      <div id="load-result" class="result-note" aria-live="polite">Проверка работает с демо-провайдером, не создаёт платных запросов.</div>
+    </section>
+    <section id="view-scenarios" class="view" hidden>
+      <div class="scenario-layout"><div class="scenario-controls panel"><span class="scenario-word">А что, если…</span><h2>Команда станет больше?</h2><p>Проверьте план до того, как начнутся перестановки.</p><label for="team-size">Участников встречи <output id="team-value">8</output></label><input id="team-size" type="range" min="2" max="14" step="2" value="8"><div class="range-labels"><span>2 человека</span><span>14 человек</span></div><button class="button primary" id="run-replay">Сравнить варианты</button><div class="safe-note"><strong>Ничего не меняем</strong><p>Это сценарное планирование: настоящие брони и доступность останутся как есть.</p></div></div><div class="panel scenario-result"><div class="panel-header"><h2>Пространство под вашу команду</h2><span class="status-text">Без изменений</span></div><div id="scenario-output"><div class="scenario-art" aria-hidden="true"><div class="team-table"></div><span>2</span><span>4</span><span>6</span><span>8</span></div><p class="quiet">Выберите размер команды и сравните подходящие комнаты.</p></div></div></div>
+    </section>
+    <footer><span>Маяк <span class="slash">/</span> Пространство для команды</span><span id="api-state"><i></i>Подключаем API</span></footer>
+  </main>
+  <script type="module" src="/app.mjs"></script>
+</body>
+</html>

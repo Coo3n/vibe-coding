@@ -1,0 +1,11 @@
+[Unit]
+Description=Run Mayak observation hourly
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+RandomizedDelaySec=60
+Unit=mayak-observe.service
+
+[Install]
+WantedBy=timers.target

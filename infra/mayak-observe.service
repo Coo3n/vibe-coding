@@ -1,0 +1,16 @@
+[Unit]
+Description=Mayak hourly metrics summary
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=mayak
+WorkingDirectory=/opt/mayak
+EnvironmentFile=-/etc/mayak-observe.env
+ExecStart=/usr/bin/node /opt/mayak/scripts/observe.mjs --once
+TimeoutStartSec=60
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true

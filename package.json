@@ -1,0 +1,11 @@
+{
+  "name": "mayak-demo",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node apps/api/server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:api": "node --test tests/api.test.mjs"
+  }
+}

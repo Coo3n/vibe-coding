@@ -1,0 +1,90 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Маяк local demo API",
+    "version": "1.0.0",
+    "description": "In-memory local demonstration, not production authentication. Scripted demo provider by default: zero LLM tokens and cost. Session ids scope confirmations and budgets, not a production identity. Bookings are one-hour slots. All state resets on restart. Metrics count validated chat attempts; benchmark counters are separate."
+  },
+  "servers": [{ "url": "http://localhost:8131" }],
+  "paths": {
+    "/api/health": {
+      "get": { "operationId": "health", "responses": { "200": { "description": "{ok:true,service:'mayak',mode:'demo'|'live'}" } } }
+    },
+    "/api/spaces": {
+      "get": { "operationId": "spaces", "responses": { "200": { "description": "Catalog; available reflects demo default slot tomorrow 14:00. Chat checks requested slot.", "content": { "application/json": { "schema": { "type": "object", "required": ["spaces"], "properties": { "spaces": { "type": "array", "items": { "$ref": "#/components/schemas/Space" } } } } } } } } }
+    },
+    "/api/chat": {
+      "post": {
+        "operationId": "chat",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ChatRequest" } } } },
+        "responses": {
+          "200": { "description": "Answer with optional explicit confirmation token. No booking is written.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ChatResponse" } } } },
+          "400": { "$ref": "#/components/responses/Error" },
+          "413": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/Error" },
+          "503": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/api/confirm": {
+      "post": {
+        "operationId": "confirm",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "required": ["actionId"], "properties": { "actionId": { "type": "string" }, "sessionId": { "type": "string" } } } } } },
+        "responses": {
+          "200": { "description": "Single-use token consumed; booking created.", "content": { "application/json": { "schema": { "type": "object", "required": ["answer", "booking"], "properties": { "answer": { "type": "string" }, "booking": { "$ref": "#/components/schemas/Booking" } } } } } },
+          "400": { "$ref": "#/components/responses/Error" }, "403": { "$ref": "#/components/responses/Error" }, "404": { "$ref": "#/components/responses/Error" }, "409": { "$ref": "#/components/responses/Error" }, "410": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/api/bookings": {
+      "get": { "operationId": "bookings", "responses": { "200": { "description": "Confirmed demo bookings", "content": { "application/json": { "schema": { "type": "object", "required": ["bookings"], "properties": { "bookings": { "type": "array", "items": { "$ref": "#/components/schemas/Booking" } } } } } } } } }
+    },
+    "/api/metrics": {
+      "get": { "operationId": "metrics", "responses": { "200": { "description": "Actual assistant counters from process start, last 200 traces, durationMs, retries, toolCalls, cacheHits, usage, queue. No seeded history. Full type: api.d.ts Metrics." } } }
+    },
+    "/api/observe": {
+      "post": { "operationId": "observe", "responses": { "200": { "description": "{mode,metrics,summary,recommendations:string[]}, derived from current metrics" } } }
+    },
+    "/api/loadtest": {
+      "post": {
+        "operationId": "loadtest",
+        "requestBody": { "content": { "application/json": { "schema": { "type": "object", "properties": { "count": { "type": "integer", "minimum": 2, "maximum": 40, "default": 12 } } } } } },
+        "responses": { "200": { "description": "{mode:'demo',model:'synthetic-demo',synthetic:true,before,after,summary,limits}. Each run: {requests,providerCalls,cacheHits,errors,retries,durationMs,usage}. Real local scripted calls, not live LLM benchmarking. No cloud requests even in live mode." }, "400": { "$ref": "#/components/responses/Error" } }
+      }
+    },
+    "/api/replay": {
+      "post": { "operationId": "replay", "responses": { "200": { "description": "{mode:'demo',readOnly:true,summary,comparisons:[{teamSize,spaceId,spaceName,price,capacity,reason,space}]}. Team sizes 4,8,12. Deterministic local recommendation without writes." } } }
+    }
+  },
+  "components": {
+    "responses": { "Error": { "description": "Validation, limit, conflict or provider failure", "content": { "application/json": { "schema": { "type": "object", "required": ["error", "code"], "properties": { "error": { "type": "string" }, "code": { "type": "string" } } } } } } },
+    "schemas": {
+      "Space": {
+        "type": "object", "required": ["id", "name", "capacity", "price", "tags", "available"],
+        "properties": { "id": { "type": "string" }, "name": { "type": "string" }, "capacity": { "type": "integer" }, "price": { "type": "number", "description": "RUB per hour" }, "tags": { "type": "array", "items": { "type": "string" } }, "available": { "type": "boolean" } }
+      },
+      "Usage": {
+        "type": "object", "required": ["inputTokens", "outputTokens", "costUsd"],
+        "properties": { "inputTokens": { "type": "integer" }, "outputTokens": { "type": "integer" }, "costUsd": { "type": ["number", "null"], "description": "Unknown live pricing is null; demo usage and charge are zero." } }
+      },
+      "ChatRequest": {
+        "type": "object", "required": ["message"],
+        "properties": { "message": { "type": "string", "minLength": 1, "maxLength": 4000 }, "client": { "enum": ["web", "mobile"] }, "sessionId": { "type": "string", "maxLength": 128 }, "demoFailure": { "enum": ["availability", "provider"], "description": "Requires DEMO_FAILURES=1 and demo mode" } }
+      },
+      "ChatResponse": {
+        "type": "object", "required": ["answer", "tools", "sources", "usage", "mode", "sessionId"],
+        "properties": {
+          "answer": { "type": "string" }, "mode": { "enum": ["demo", "live"] }, "sessionId": { "type": "string" },
+          "tools": { "type": "array", "items": { "type": "object", "required": ["name", "status", "detail"], "properties": { "name": { "enum": ["search_spaces", "check_availability"] }, "status": { "enum": ["success", "error"] }, "detail": { "type": "string" } } } },
+          "sources": { "type": "array", "items": { "type": "object", "required": ["title", "quote"], "properties": { "title": { "type": "string" }, "quote": { "type": "string" } } } },
+          "pendingAction": { "type": "object", "required": ["id", "label", "spaceId"], "properties": { "id": { "type": "string" }, "label": { "type": "string" }, "spaceId": { "type": "string" } } },
+          "usage": { "$ref": "#/components/schemas/Usage" }
+        }
+      },
+      "Booking": {
+        "type": "object", "required": ["id", "spaceId", "spaceName", "date", "time", "duration", "teamSize", "price", "status", "createdAt"],
+        "properties": { "id": { "type": "string" }, "spaceId": { "type": "string" }, "spaceName": { "type": "string" }, "date": { "type": "string" }, "time": { "type": "string" }, "duration": { "type": "integer", "const": 60 }, "teamSize": { "type": "integer" }, "price": { "type": "number" }, "status": { "const": "confirmed" }, "createdAt": { "type": "string", "format": "date-time" } }
+      }
+    }
+  }
+}
